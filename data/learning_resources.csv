@@ -1,0 +1,137 @@
+resource_id,resource_title,skill,difficulty_level,prerequisites,resource_type,estimated_hours,resource_url,learning_outcome
+res-001,The Python Tutorial (official),Python,Beginner,,Documentation,12,https://docs.python.org/3/tutorial/,"Write idiomatic Python with functions, modules and error handling"
+res-002,MDN JavaScript Guide,JavaScript,Beginner,,Documentation,14,https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide,"Use modern JavaScript syntax, closures, promises and the DOM"
+res-003,TypeScript Handbook,TypeScript,Intermediate,JavaScript,Documentation,8,https://www.typescriptlang.org/docs/handbook/intro.html,"Model data with types, generics and narrow unions"
+res-004,Learn React (official),React,Beginner,JavaScript|HTML/CSS,Documentation,12,https://react.dev/learn,Build component-driven interfaces with hooks and state
+res-005,Learn CSS (web.dev),HTML/CSS,Beginner,,Course,10,https://web.dev/learn/css,Lay out responsive pages with modern CSS
+res-006,Tailwind CSS with Vite,Tailwind CSS,Beginner,HTML/CSS,Documentation,3,https://tailwindcss.com/docs/installation/using-vite,Style components with utility classes and design tokens
+res-007,Vite Getting Started,Vite,Beginner,JavaScript,Documentation,2,https://vite.dev/guide/,Scaffold and build a frontend with Vite
+res-008,Learn Accessibility (web.dev),Accessibility,Intermediate,HTML/CSS,Course,6,https://web.dev/learn/accessibility,Ship keyboard- and screen-reader-accessible interfaces
+res-009,Learn Performance (web.dev),Web Performance,Intermediate,HTML/CSS|JavaScript,Course,6,https://web.dev/learn/performance,Diagnose and fix Core Web Vitals regressions
+res-010,Figma Resource Library,Figma,Beginner,,Guide,3,https://www.figma.com/resource-library/,Translate a Figma design into an implementation plan
+res-011,MDN HTTP Overview,REST APIs,Beginner,,Documentation,6,https://developer.mozilla.org/en-US/docs/Web/HTTP,Design and consume resource-oriented HTTP APIs
+res-012,PostgreSQL Tutorial,SQL,Beginner,,Documentation,10,https://www.postgresql.org/docs/current/tutorial.html,"Write joins, aggregates and transactions in SQL"
+res-013,FastAPI Tutorial,FastAPI,Intermediate,Python,Documentation,8,https://fastapi.tiangolo.com/tutorial/,"Build typed, documented REST services with FastAPI"
+res-014,Django Official Tutorial,Django,Beginner,Python,Documentation,10,https://docs.djangoproject.com/en/5.1/intro/tutorial01/,Build a database-backed web app with Django
+res-015,Flask Tutorial,Flask,Beginner,Python,Documentation,6,https://flask.palletsprojects.com/en/stable/tutorial/,Build a small Flask application with templates and blueprints
+res-016,Node.js Learn,Node.js,Beginner,JavaScript,Documentation,6,https://nodejs.org/en/learn,Run JavaScript on the server and use core modules
+res-017,Express Getting Started,Express.js,Beginner,Node.js,Documentation,3,https://expressjs.com/en/starter/installing.html,Serve routes and middleware with Express
+res-018,Spring Boot Getting Started Guide,Spring Boot,Intermediate,Java,Guide,4,https://spring.io/guides/gs/spring-boot,Boot a Java REST service with Spring Boot
+res-019,GraphQL Learn,GraphQL,Intermediate,REST APIs,Documentation,6,https://graphql.org/learn/,Model and query an API with GraphQL schemas
+res-020,Microservice Architecture Pattern,Microservices,Intermediate,REST APIs,Guide,4,https://microservices.io/patterns/microservices.html,Decompose a system into independently deployable services
+res-021,gRPC Introduction,gRPC,Intermediate,REST APIs,Documentation,4,https://grpc.io/docs/what-is-grpc/introduction/,Define and call typed RPC services
+res-022,Auth0 Authentication Flows,Authentication & Authorization,Intermediate,REST APIs,Documentation,4,https://auth0.com/docs/get-started/authentication-and-authorization-flow,Implement OAuth 2.0 / OIDC login and token validation
+res-023,Apache Kafka Quickstart,Message Queues,Intermediate,,Documentation,8,https://kafka.apache.org/documentation/#gettingStarted,Produce and consume events from a durable log
+res-024,Redis Develop with Redis,Redis,Intermediate,,Documentation,5,https://redis.io/docs/latest/develop/,"Use caching, TTLs and simple data structures in Redis"
+res-025,Celery Introduction,Celery,Intermediate,Python,Documentation,3,https://docs.celeryq.dev/en/stable/getting-started/introduction.html,Offload background jobs to a task queue
+res-026,MDN WebSockets API,WebSockets,Intermediate,JavaScript,Documentation,3,https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API,Implement bidirectional real-time messaging
+res-027,10 Minutes to pandas,Pandas,Beginner,Python,Documentation,6,https://pandas.pydata.org/docs/user_guide/10min.html,"Load, filter and aggregate tabular data"
+res-028,NumPy: Absolute Beginners,NumPy,Beginner,Python,Documentation,5,https://numpy.org/doc/stable/user/absolute_beginners.html,Work with vectorized arrays and broadcasting
+res-029,Kaggle: Pandas,Data Analysis,Beginner,Python,Interactive,5,https://www.kaggle.com/learn/pandas,Clean and explore a real dataset
+res-030,Kaggle: Data Visualization,Data Visualization,Beginner,Pandas,Interactive,5,https://www.kaggle.com/learn/data-visualization,Choose and build effective charts
+res-031,Khan Academy: Statistics and Probability,Statistics,Beginner,,Course,15,https://www.khanacademy.org/math/statistics-probability,"Apply distributions, inference and hypothesis testing"
+res-032,Udacity: A/B Testing,A/B Testing,Intermediate,Statistics,Course,8,https://www.udacity.com/course/ab-testing--ud257,Design and interpret controlled experiments
+res-033,IBM: What is ETL?,ETL,Beginner,SQL,Guide,3,https://www.ibm.com/think/topics/etl,Explain extract-transform-load pipeline design
+res-034,Microsoft: Star Schema Guidance,Data Warehousing,Intermediate,SQL,Guide,4,https://learn.microsoft.com/en-us/power-bi/guidance/star-schema,Model facts and dimensions for analytics
+res-035,Apache Airflow Tutorial,Airflow,Intermediate,Python|SQL,Documentation,6,https://airflow.apache.org/docs/apache-airflow/stable/tutorial/,Author and schedule DAGs
+res-036,dbt Introduction,dbt,Intermediate,SQL,Documentation,6,https://docs.getdbt.com/docs/introduction,"Build tested, documented SQL transformation models"
+res-037,Apache Spark Quick Start,Spark,Intermediate,Python|SQL,Documentation,6,https://spark.apache.org/docs/latest/quick-start.html,Process large datasets with distributed DataFrames
+res-038,Microsoft Excel Video Training,Excel,Beginner,,Course,8,https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb,"Use formulas, pivot tables and charts in Excel"
+res-039,Tableau Get Started Tutorial,Tableau,Beginner,Data Visualization,Course,6,https://help.tableau.com/current/guides/get-started-tutorial/en-us/get-started-tutorial-home.htm,Build interactive Tableau dashboards
+res-040,Power BI Desktop Getting Started,Power BI,Beginner,Data Visualization,Documentation,6,https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-getting-started,Model data and publish a Power BI report
+res-041,Microsoft: Star Schema Guidance,Data Modeling,Intermediate,SQL,Guide,4,https://learn.microsoft.com/en-us/power-bi/guidance/star-schema,Design a star schema for reporting
+res-042,Google Machine Learning Crash Course,Machine Learning,Beginner,Python|Statistics,Course,15,https://developers.google.com/machine-learning/crash-course,Train and evaluate supervised models
+res-043,Dive into Deep Learning,Deep Learning,Advanced,Machine Learning|Python,Book,20,https://d2l.ai/,Implement neural networks from first principles
+res-044,PyTorch Basics Tutorial,PyTorch,Intermediate,Python|NumPy,Documentation,8,https://pytorch.org/tutorials/beginner/basics/intro.html,"Build, train and evaluate a PyTorch model"
+res-045,TensorFlow Quickstart,TensorFlow,Beginner,Python,Documentation,4,https://www.tensorflow.org/tutorials/quickstart/beginner,Train a first TensorFlow model
+res-046,scikit-learn Getting Started,scikit-learn,Beginner,Python|NumPy,Documentation,6,https://scikit-learn.org/stable/getting_started.html,Fit pipelines and cross-validate classical models
+res-047,Hugging Face NLP Course,NLP,Intermediate,Python|PyTorch,Course,20,https://huggingface.co/learn/nlp-course,Fine-tune and use transformer models for text
+res-048,PyTorch Transfer Learning Tutorial,Computer Vision,Intermediate,PyTorch|Deep Learning,Documentation,6,https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html,Fine-tune a pretrained vision model
+res-049,Hugging Face LLM Course,LLMs,Advanced,Transformers,Course,20,https://huggingface.co/learn/llm-course,Build and evaluate LLM applications
+res-050,Prompt Engineering Guide,Prompt Engineering,Beginner,LLMs,Guide,4,https://www.promptingguide.ai/,Design and iterate reliable prompts
+res-051,LangChain RAG Tutorial,RAG,Intermediate,LLMs|Python,Documentation,6,https://python.langchain.com/docs/tutorials/rag/,Build retrieval-augmented generation over documents
+res-052,MLflow Getting Started,MLOps,Intermediate,Python|Machine Learning,Documentation,6,https://mlflow.org/docs/latest/getting-started/,Track experiments and package models for serving
+res-053,Transformers Quicktour,Hugging Face,Beginner,Python,Documentation,5,https://huggingface.co/docs/transformers/quicktour,Load and run pretrained transformer pipelines
+res-054,PEFT Quicktour (LoRA),Fine-tuning,Advanced,Transformers|PyTorch,Documentation,6,https://huggingface.co/docs/peft/quicktour,Attach LoRA adapters and fine-tune with limited VRAM
+res-055,scikit-learn Model Selection,Model Evaluation,Intermediate,Machine Learning,Documentation,5,https://scikit-learn.org/stable/model_selection.html,Measure and compare model performance honestly
+res-056,Spinning Up in Deep RL,Reinforcement Learning,Advanced,Deep Learning,Course,12,https://spinningup.openai.com/,Implement policy-gradient and Q-learning agents
+res-057,Google Cloud Generative AI Learning Path,Generative AI,Beginner,,Course,10,https://www.cloudskillsboost.google/paths/118,Explain and prototype generative AI applications
+res-058,Hugging Face NLP Course: Transformers,Transformers,Intermediate,Deep Learning,Course,8,https://huggingface.co/learn/nlp-course/chapter1/1,Reason about attention and transformer architectures
+res-059,LangChain Tutorials,LangChain,Intermediate,Python|LLMs,Documentation,6,https://python.langchain.com/docs/tutorials/,Compose LLM chains with tools and retrievers
+res-060,OpenCV Python Tutorials,OpenCV,Beginner,Python,Documentation,8,https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html,Manipulate images and run classical vision operations
+res-061,AWS Getting Started,AWS,Beginner,,Guide,8,https://aws.amazon.com/getting-started/,Launch and secure core AWS services
+res-062,Microsoft Learn: Azure Fundamentals,Azure,Beginner,,Course,10,https://learn.microsoft.com/en-us/training/azure/,Describe and provision core Azure services
+res-063,Google Cloud Training,GCP,Beginner,,Course,10,https://cloud.google.com/learn/training,Navigate Google Cloud services and certifications
+res-064,Docker Get Started,Docker,Beginner,Linux,Documentation,6,https://docs.docker.com/get-started/,"Build, run and compose containers"
+res-065,Kubernetes Tutorials,Kubernetes,Intermediate,Docker,Documentation,10,https://kubernetes.io/docs/tutorials/,Deploy and expose workloads on a cluster
+res-066,Terraform AWS Get Started,Terraform,Intermediate,AWS,Course,8,https://developer.hashicorp.com/terraform/tutorials/aws-get-started,Provision infrastructure declaratively
+res-067,GitHub Actions Quickstart,CI/CD,Beginner,Git,Documentation,4,https://docs.github.com/en/actions/writing-workflows/quickstart,Automate build and test in CI
+res-068,Linux Journey,Linux,Beginner,,Interactive,10,https://linuxjourney.com/,Operate a Linux system from the shell
+res-069,Pro Git (2nd edition),Git,Beginner,,Book,8,https://git-scm.com/book/en/v2,"Branch, merge and recover work with Git"
+res-070,GitHub Actions Documentation,GitHub Actions,Intermediate,Git,Documentation,5,https://docs.github.com/en/actions,Build reusable CI/CD workflows
+res-071,Jenkins Tutorials,Jenkins,Intermediate,CI/CD,Documentation,5,https://www.jenkins.io/doc/tutorials/,Configure Jenkins pipelines
+res-072,Prometheus First Steps,Monitoring & Observability,Intermediate,Linux,Documentation,5,https://prometheus.io/docs/introduction/first_steps/,Instrument services and query metrics
+res-073,AWS Lambda Getting Started,Serverless,Beginner,AWS|Python,Documentation,4,https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html,Deploy an event-driven Lambda function
+res-074,Nginx Beginner's Guide,Nginx,Beginner,Linux,Documentation,3,https://nginx.org/en/docs/beginners_guide.html,Serve and reverse-proxy with Nginx
+res-075,Ansible Getting Started,Ansible,Intermediate,Linux,Documentation,6,https://docs.ansible.com/ansible/latest/getting_started/index.html,Automate configuration with playbooks
+res-076,TryHackMe: Pre Security Path,Cybersecurity,Beginner,,Interactive,12,https://tryhackme.com/path/outline/presecurity,Explain core security concepts and attack surfaces
+res-077,PortSwigger Web Security Academy,Penetration Testing,Intermediate,Cybersecurity,Interactive,20,https://portswigger.net/web-security,Exploit and fix common web vulnerabilities in labs
+res-078,Professor Messer Security+ Course,Network Security,Beginner,TCP/IP,Course,15,https://www.professormesser.com/security-plus/,Apply network defense and hardening controls
+res-079,CryptoHack,Cryptography,Intermediate,Python,Interactive,10,https://cryptohack.org/,Solve classical and modern crypto challenges
+res-080,TryHackMe: SOC Level 1 Path,SIEM,Intermediate,Cybersecurity,Interactive,25,https://tryhackme.com/path/outline/soclevel1,Triage alerts and investigate in a SOC workflow
+res-081,NIST SP 800-61r2,Incident Response,Intermediate,Cybersecurity,Guide,4,https://csrc.nist.gov/pubs/sp/800/61/r2/final,Follow the incident response lifecycle
+res-082,OWASP Top 10,OWASP,Beginner,REST APIs,Documentation,5,https://owasp.org/www-project-top-ten/,Identify the most critical web risks
+res-083,OWASP Threat Modeling,Threat Modeling,Intermediate,Cybersecurity,Guide,3,https://owasp.org/www-community/Threat_Modeling,Model threats with STRIDE and data-flow diagrams
+res-084,Burp Suite Documentation,Burp Suite,Intermediate,REST APIs,Documentation,4,https://portswigger.net/burp/documentation,Intercept and modify HTTP traffic in tests
+res-085,Wireshark User's Guide,Wireshark,Intermediate,TCP/IP,Documentation,6,https://www.wireshark.org/docs/wsug_html_chunked/,Capture and analyze packet traces
+res-086,OWASP Vulnerability Scanning Tools,Vulnerability Assessment,Beginner,Cybersecurity,Guide,3,https://owasp.org/www-community/Vulnerability_Scanning_Tools,Run and interpret a vulnerability scan
+res-087,NIST Cybersecurity Framework,Compliance,Beginner,Cybersecurity,Guide,4,https://www.nist.gov/cyberframework,Map controls to a recognized security framework
+res-088,RFC 1180: TCP/IP Tutorial,TCP/IP,Beginner,,Documentation,4,https://datatracker.ietf.org/doc/html/rfc1180,"Explain addressing, routing and transport behavior"
+res-089,RFC 1034: Domain Names,DNS,Intermediate,TCP/IP,Documentation,3,https://datatracker.ietf.org/doc/html/rfc1034,Explain DNS resolution and record types
+res-090,Cisco: Networking Basics,Routing & Switching,Beginner,,Course,10,https://skillsforall.com/course/networking-basics,Configure switching and routing fundamentals
+res-091,pfSense Documentation,Firewalls,Intermediate,TCP/IP,Documentation,5,https://docs.netgate.com/pfsense/en/latest/,Write and test firewall rules
+res-092,OpenVPN How-To,VPN,Intermediate,TCP/IP,Guide,4,https://openvpn.net/community-resources/how-to/,Set up a site-to-site or remote-access VPN
+res-093,Open Networking Foundation Resources,SDN,Advanced,Routing & Switching,Guide,5,https://opennetworking.org/,Explain control/data plane separation in SDN
+res-094,Ansible Network Automation,Network Automation,Intermediate,Ansible|TCP/IP,Documentation,6,https://docs.ansible.com/ansible/latest/network/index.html,Push and validate device configuration from code
+res-095,free5GC Documentation,5G,Advanced,TCP/IP,Documentation,8,https://free5gc.org/,Describe 5G core components and service-based architecture
+res-096,CWNP Resources,Wireless Networking,Beginner,TCP/IP,Guide,6,https://www.cwnp.com/,"Explain Wi-Fi standards, channels and security"
+res-097,Getting Started with Cisco Packet Tracer,Cisco Packet Tracer,Beginner,Routing & Switching,Course,4,https://skillsforall.com/course/getting-started-cisco-packet-tracer,Build and test topologies in a simulator
+res-098,Programming Embedded Systems (Barr Group),Embedded C,Intermediate,C,Book,10,https://barrgroup.com/embedded-systems/books/programming-embedded-systems,Write memory-aware firmware in C
+res-099,Arduino Learn,Microcontrollers,Beginner,C,Documentation,6,https://docs.arduino.cc/learn/,Read sensors and drive actuators from a microcontroller
+res-100,FreeRTOS Book,RTOS,Advanced,Embedded C,Book,10,https://www.freertos.org/Documentation/RTOS_book.html,"Design tasks, queues and priorities on an RTOS"
+res-101,Arm Developer Documentation,ARM,Intermediate,Embedded C,Documentation,8,https://developer.arm.com/documentation/,Use Arm Cortex architecture and CMSIS
+res-102,Arduino Learn,Arduino,Beginner,,Documentation,5,https://docs.arduino.cc/learn/,Prototype a sensor-driven device
+res-103,Raspberry Pi Getting Started,Raspberry Pi,Beginner,Linux,Documentation,4,https://www.raspberrypi.com/documentation/computers/getting-started.html,Boot and configure a Raspberry Pi
+res-104,KiCad Getting Started,PCB Design,Intermediate,Analog Circuits,Documentation,8,https://docs.kicad.org/stable/en/getting_started_in_kicad.html,Schematic and route a two-layer board
+res-105,Nandland FPGA Tutorials,FPGA,Intermediate,Digital Design,Interactive,10,https://nandland.com/,Implement and test logic on an FPGA
+res-106,nand2tetris,Digital Design,Beginner,,Course,15,https://www.nand2tetris.org/,Build a computer from logic gates upward
+res-107,All About Circuits Textbook,Analog Circuits,Beginner,,Book,15,https://www.allaboutcircuits.com/textbook/,Analyze analog component behavior
+res-108,NPTEL: VLSI Design,VLSI,Advanced,Digital Design,Course,20,https://www.nptel.ac.in/courses/106106145,Explain CMOS design flow and trade-offs
+res-109,Cadence Training,Cadence,Advanced,VLSI,Course,8,https://www.cadence.com/en_US/home/support/training.html,Navigate the Cadence design toolchain
+res-110,Synopsys Training,Synopsys,Advanced,VLSI,Course,8,https://www.synopsys.com/services/training.html,Use Synopsys EDA tooling
+res-111,Nandland Verilog Tutorials,RTL Design,Intermediate,Digital Design,Interactive,8,https://nandland.com/verilog/,Write synthesizable RTL and testbenches
+res-112,VLSI System Design Resources,Timing Analysis,Advanced,Digital Design,Course,8,https://www.vlsisystemdesign.com/,Interpret setup/hold and clock constraints
+res-113,All About Circuits: Semiconductors,Semiconductor Devices,Intermediate,Analog Circuits,Book,12,https://www.allaboutcircuits.com/textbook/semiconductors/,Explain diode and transistor physics
+res-114,SparkFun: How to Use a Multimeter,Hardware Debugging,Beginner,,Guide,3,https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/all,"Measure voltage, current and continuity safely"
+res-115,Bootlin Training Materials,Embedded Linux,Advanced,Linux|Embedded C,Course,12,https://bootlin.com/docs/,Build and debug embedded Linux systems
+res-116,FreeCAD Getting Started,CAD (SolidWorks),Beginner,,Documentation,6,https://wiki.freecad.org/Getting_started,Model parts and assemblies in 3D CAD
+res-117,ROS 2 Tutorials,ROS,Intermediate,Python|C++,Documentation,10,https://docs.ros.org/en/humble/Tutorials.html,"Build nodes, topics and services with ROS 2"
+res-118,Modern Robotics,Robotics,Advanced,Kinematics|Control Systems,Book,20,https://hades.mech.northwestern.edu/index.php/Modern_Robotics,Model and control robot manipulators
+res-119,Modern Robotics,Kinematics,Intermediate,,Book,8,https://hades.mech.northwestern.edu/index.php/Modern_Robotics,Derive forward and inverse kinematics
+res-120,Caltech: Feedback Systems,Control Systems,Advanced,Statistics,Book,15,https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-complete_22Feb09.pdf,Design PID and state-feedback controllers
+res-121,Kalman Filter Tutorial,Sensor Fusion,Advanced,Control Systems|Statistics,Interactive,8,https://www.kalmanfilter.net/default.aspx,Fuse noisy sensors with a Kalman filter
+res-122,Duckett Robotics Course,SLAM,Advanced,ROS|Computer Vision,Course,10,https://www.doc.ic.ac.uk/~ajd/Robotics/index.html,Explain localization and mapping pipelines
+res-123,PLC Academy: PLC Basics,PLC,Beginner,,Course,6,https://www.plcacademy.com/plc-basics/,Read and write ladder logic
+res-124,PLC Academy: SCADA System,SCADA,Intermediate,PLC,Guide,5,https://www.plcacademy.com/scada-system/,Describe SCADA architecture and tags
+res-125,MQTT Getting Started,MQTT,Beginner,TCP/IP,Documentation,3,https://mqtt.org/getting-started/,Publish and subscribe over MQTT
+res-126,Postscapes: IoT Protocols,IoT Protocols,Beginner,,Guide,4,https://www.postscapes.com/internet-of-things-protocols/,"Compare MQTT, CoAP, Zigbee and LoRa"
+res-127,AWS IoT Greengrass,Edge Computing,Intermediate,Linux,Documentation,5,https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html,Run inference and logic at the edge
+res-128,Playwright Introduction,Playwright,Intermediate,JavaScript,Documentation,5,https://playwright.dev/docs/intro,Write reliable end-to-end browser tests
+res-129,Selenium WebDriver Getting Started,Selenium,Beginner,Python,Documentation,5,https://www.selenium.dev/documentation/webdriver/getting_started/,Automate browsers with WebDriver
+res-130,Ministry of Testing Resources,Test Automation,Beginner,,Guide,5,https://www.ministryoftesting.com/,Apply test strategy and automation heuristics
+res-131,React Native Getting Started,React Native,Intermediate,React,Documentation,8,https://reactnative.dev/docs/getting-started,Build a cross-platform mobile app
+res-132,Material Design 3,Material Design,Beginner,,Documentation,4,https://m3.material.io/,Apply Material 3 components and tokens
+res-133,Wharton: Improving Communication Skills,Communication,Beginner,,Course,6,https://www.coursera.org/learn/wharton-communication-skills,Communicate persuasively in professional settings
+res-134,The Scrum Guide,Agile/Scrum,Beginner,,Guide,3,https://scrumguides.org/scrum-guide.html,Operate within Scrum roles and events
+res-135,Google Technical Writing,Technical Writing,Beginner,,Course,6,https://developers.google.com/tech-writing,Write clear technical documentation
+res-136,PMI Learning Library,Project Management,Beginner,,Guide,4,https://www.pmi.org/learning/library,"Plan scope, schedule and risk"

@@ -1,0 +1,162 @@
+[
+  {
+    "student_id": "S001",
+    "extracted_skills": 11,
+    "top_role": "fullstack-developer",
+    "compatibility_score": 71.53,
+    "evidence_coverage": 68.77,
+    "readiness_tier": "Developing"
+  },
+  {
+    "student_id": "S002",
+    "extracted_skills": 8,
+    "top_role": "data-scientist",
+    "compatibility_score": 71.99,
+    "evidence_coverage": 70.81,
+    "readiness_tier": "Developing"
+  },
+  {
+    "student_id": "S003",
+    "extracted_skills": 8,
+    "top_role": "firmware-engineer",
+    "compatibility_score": 95.0,
+    "evidence_coverage": 39.02,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S004",
+    "extracted_skills": 4,
+    "top_role": "frontend-developer",
+    "compatibility_score": 68.75,
+    "evidence_coverage": 37.5,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S005",
+    "extracted_skills": 8,
+    "top_role": "computer-vision-engineer",
+    "compatibility_score": 82.14,
+    "evidence_coverage": 42.0,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S006",
+    "extracted_skills": 7,
+    "top_role": "fullstack-developer",
+    "compatibility_score": 80.15,
+    "evidence_coverage": 29.64,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S007",
+    "extracted_skills": 8,
+    "top_role": "qa-automation-engineer",
+    "compatibility_score": 76.62,
+    "evidence_coverage": 40.34,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S008",
+    "extracted_skills": 6,
+    "top_role": "frontend-developer",
+    "compatibility_score": 63.24,
+    "evidence_coverage": 53.13,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S009",
+    "extracted_skills": 10,
+    "top_role": "hardware-design-engineer",
+    "compatibility_score": 95.0,
+    "evidence_coverage": 28.12,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S010",
+    "extracted_skills": 7,
+    "top_role": "data-scientist",
+    "compatibility_score": 60.0,
+    "evidence_coverage": 46.55,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S011",
+    "extracted_skills": 3,
+    "top_role": "frontend-developer",
+    "compatibility_score": 95.0,
+    "evidence_coverage": 28.13,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S012",
+    "extracted_skills": 10,
+    "top_role": "cloud-engineer",
+    "compatibility_score": 82.14,
+    "evidence_coverage": 65.62,
+    "readiness_tier": "Developing"
+  },
+  {
+    "student_id": "S013",
+    "extracted_skills": 4,
+    "top_role": "backend-developer",
+    "compatibility_score": 50.0,
+    "evidence_coverage": 24.0,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S014",
+    "extracted_skills": 8,
+    "top_role": "network-engineer",
+    "compatibility_score": 72.5,
+    "evidence_coverage": 13.64,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S015",
+    "extracted_skills": 8,
+    "top_role": "computer-vision-engineer",
+    "compatibility_score": 73.16,
+    "evidence_coverage": 55.64,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S016",
+    "extracted_skills": 7,
+    "top_role": "frontend-developer",
+    "compatibility_score": 68.59,
+    "evidence_coverage": 47.92,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S017",
+    "extracted_skills": 6,
+    "top_role": "data-scientist",
+    "compatibility_score": 72.97,
+    "evidence_coverage": 47.54,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S018",
+    "extracted_skills": 5,
+    "top_role": "backend-developer",
+    "compatibility_score": 62.0,
+    "evidence_coverage": 45.0,
+    "readiness_tier": "Not ready"
+  },
+  {
+    "student_id": "S019",
+    "extracted_skills": 6,
+    "top_role": "firmware-engineer",
+    "compatibility_score": 69.81,
+    "evidence_coverage": 69.7,
+    "readiness_tier": "Developing"
+  },
+  {
+    "student_id": "S020",
+    "extracted_skills": 6,
+    "top_role": "nlp-engineer",
+    "compatibility_score": 70.95,
+    "evidence_coverage": 61.95,
+    "readiness_tier": "Not ready"
+  }
+]

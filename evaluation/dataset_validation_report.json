@@ -1,0 +1,658 @@
+{
+  "generated_at": "2026-12-14T11:22:56+00:00",
+  "tool": "scripts/qa/validate_datasets.py",
+  "url_live_check": false,
+  "counts_by_severity": {
+    "CRITICAL": 0,
+    "HIGH": 1,
+    "MEDIUM": 33,
+    "LOW": 19,
+    "INFO": 0
+  },
+  "total_findings": 53,
+  "worst_severity": "HIGH",
+  "stats": {
+    "student_profiles": {
+      "rows": 20,
+      "unknown_skills": {},
+      "profiles": [
+        {
+          "student_id": "S001",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S002",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S003",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S004",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S005",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S006",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S007",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S008",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S009",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S010",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S011",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S012",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S013",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S014",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S015",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S016",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S017",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S018",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S019",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        },
+        {
+          "student_id": "S020",
+          "sparse": false,
+          "explicit_gap": false,
+          "contradictory_claim": false
+        }
+      ]
+    },
+    "job_roles": {
+      "rows": 26,
+      "unknown_skills": {},
+      "categories": {
+        "Software Development": 5,
+        "AI/ML": 4,
+        "Data Science": 3,
+        "Cybersecurity": 3,
+        "Cloud Computing": 1,
+        "DevOps": 2,
+        "Embedded Systems": 2,
+        "Hardware/VLSI": 2,
+        "Robotics": 1,
+        "IoT": 1,
+        "Networking": 2
+      }
+    },
+    "learning_resources": {
+      "rows": 136,
+      "unknown_skills": {},
+      "url_status": {}
+    },
+    "leakage": {
+      "training_files": 2,
+      "leakage_hits": []
+    },
+    "row_counts": {
+      "student_profiles": 20,
+      "job_roles": 26,
+      "learning_resources": 136
+    }
+  },
+  "findings": [
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for gRPC",
+      "detail": {
+        "name": "gRPC"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for MLOps",
+      "detail": {
+        "name": "MLOps"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Arduino",
+      "detail": {
+        "name": "Arduino"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for IoT Protocols",
+      "detail": {
+        "name": "IoT Protocols"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for MySQL",
+      "detail": {
+        "name": "MySQL"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for PostgreSQL",
+      "detail": {
+        "name": "PostgreSQL"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for MongoDB",
+      "detail": {
+        "name": "MongoDB"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Postman",
+      "detail": {
+        "name": "Postman"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Unity",
+      "detail": {
+        "name": "Unity"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Nmap",
+      "detail": {
+        "name": "Nmap"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Hashcat",
+      "detail": {
+        "name": "Hashcat"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Keras",
+      "detail": {
+        "name": "Keras"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Matplotlib",
+      "detail": {
+        "name": "Matplotlib"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for UI/UX Design",
+      "detail": {
+        "name": "UI/UX Design"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for Game Development",
+      "detail": {
+        "name": "Game Development"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "skill_taxonomy",
+      "code": "TAXONOMY_ALIAS_SELF",
+      "message": "Alias equals canonical name for API Design",
+      "detail": {
+        "name": "API Design"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-010: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-018: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-020: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-029: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-030: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-033: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-034: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-041: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-050: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-061: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-068: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-076: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-077: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-079: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-080: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-081: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-083: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-086: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-087: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-092: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-093: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-096: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-105: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-111: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-114: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-121: resource_type 'Interactive' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Interactive"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-124: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-126: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-130: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-134: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "learning_resources",
+      "code": "ENUM_DRIFT",
+      "message": "res-136: resource_type 'Guide' not in contract enum ['Book', 'Course', 'Documentation', 'Lab', 'Tutorial'] (ARCHITECTURE.md section 4)",
+      "detail": {
+        "value": "Guide"
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "learning_resources",
+      "code": "DUPLICATE_TITLE_URL",
+      "message": "Same title+URL used by ['res-034', 'res-041'] (skills may legitimately differ)",
+      "detail": {
+        "title": "microsoft: star schema guidance",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "resource_ids": [
+          "res-034",
+          "res-041"
+        ]
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "learning_resources",
+      "code": "DUPLICATE_TITLE_URL",
+      "message": "Same title+URL used by ['res-099', 'res-102'] (skills may legitimately differ)",
+      "detail": {
+        "title": "arduino learn",
+        "url": "https://docs.arduino.cc/learn/",
+        "resource_ids": [
+          "res-099",
+          "res-102"
+        ]
+      }
+    },
+    {
+      "severity": "LOW",
+      "dataset": "learning_resources",
+      "code": "DUPLICATE_TITLE_URL",
+      "message": "Same title+URL used by ['res-118', 'res-119'] (skills may legitimately differ)",
+      "detail": {
+        "title": "modern robotics",
+        "url": "https://hades.mech.northwestern.edu/index.php/modern_robotics",
+        "resource_ids": [
+          "res-118",
+          "res-119"
+        ]
+      }
+    },
+    {
+      "severity": "HIGH",
+      "dataset": "student_profiles",
+      "code": "CONTRACT_COVERAGE",
+      "message": "No profile contains an explicit gap statement (e.g. 'no experience with Docker or Kubernetes') required by ARCHITECTURE.md section 4 \u2014 CONFIRMED_GAP classification cannot be exercised against supplied data"
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "student_profiles",
+      "code": "CONTRACT_COVERAGE",
+      "message": "No contradictory-claim profile (e.g. 'Expert ML' with zero ML projects) present, though ARCHITECTURE.md section 4 requires one"
+    },
+    {
+      "severity": "MEDIUM",
+      "dataset": "student_profiles",
+      "code": "CONTRACT_COVERAGE",
+      "message": "No sparse profile detected by heuristic (<=2 skills and no projects)"
+    }
+  ]
+}

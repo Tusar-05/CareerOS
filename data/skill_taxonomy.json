@@ -1,0 +1,1551 @@
+{
+ "version": "1.1.0",
+ "skills": [
+  {
+   "id": "python",
+   "name": "Python",
+   "category": "programming",
+   "aliases": [
+    "py",
+    "python 3",
+    "python3"
+   ]
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "category": "programming",
+   "aliases": [
+    "core java",
+    "java se"
+   ]
+  },
+  {
+   "id": "c",
+   "name": "C",
+   "category": "programming",
+   "aliases": [
+    "ansi c",
+    "c language"
+   ]
+  },
+  {
+   "id": "cpp",
+   "name": "C++",
+   "category": "programming",
+   "aliases": [
+    "c plus plus",
+    "cpp"
+   ]
+  },
+  {
+   "id": "csharp",
+   "name": "C#",
+   "category": "programming",
+   "aliases": [
+    "csharp",
+    "dotnet c#",
+    "dotnet",
+    "c sharp",
+    "c-sharp"
+   ]
+  },
+  {
+   "id": "javascript",
+   "name": "JavaScript",
+   "category": "programming",
+   "aliases": [
+    "ecmascript",
+    "es6",
+    "js"
+   ]
+  },
+  {
+   "id": "typescript",
+   "name": "TypeScript",
+   "category": "programming",
+   "aliases": [
+    "ts"
+   ]
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "category": "programming",
+   "aliases": [
+    "golang"
+   ]
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "category": "programming",
+   "aliases": [
+    "rustlang"
+   ]
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "category": "databases",
+   "aliases": [
+    "sql queries",
+    "structured query language"
+   ]
+  },
+  {
+   "id": "bash-shell",
+   "name": "Bash/Shell",
+   "category": "programming",
+   "aliases": [
+    "bash",
+    "shell",
+    "shell scripting",
+    "zsh"
+   ]
+  },
+  {
+   "id": "kotlin",
+   "name": "Kotlin",
+   "category": "programming",
+   "aliases": [
+    "android kotlin"
+   ]
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "category": "programming",
+   "aliases": [
+    "swiftui language"
+   ]
+  },
+  {
+   "id": "r",
+   "name": "R",
+   "category": "data",
+   "aliases": [
+    "r language"
+   ]
+  },
+  {
+   "id": "scala",
+   "name": "Scala",
+   "category": "programming",
+   "aliases": [
+    "scala language"
+   ]
+  },
+  {
+   "id": "matlab",
+   "name": "MATLAB",
+   "category": "data",
+   "aliases": [
+    "matlab scripting"
+   ]
+  },
+  {
+   "id": "verilog",
+   "name": "Verilog",
+   "category": "hardware",
+   "aliases": [
+    "verilog hdl"
+   ]
+  },
+  {
+   "id": "vhdl",
+   "name": "VHDL",
+   "category": "hardware",
+   "aliases": [
+    "vhdl hdl"
+   ]
+  },
+  {
+   "id": "systemverilog",
+   "name": "SystemVerilog",
+   "category": "hardware",
+   "aliases": [
+    "system verilog"
+   ]
+  },
+  {
+   "id": "assembly",
+   "name": "Assembly",
+   "category": "hardware",
+   "aliases": [
+    "arm assembly",
+    "asm",
+    "x86 assembly"
+   ]
+  },
+  {
+   "id": "react",
+   "name": "React",
+   "category": "frontend",
+   "aliases": [
+    "react.js",
+    "reactjs"
+   ]
+  },
+  {
+   "id": "next-js",
+   "name": "Next.js",
+   "category": "frontend",
+   "aliases": [
+    "next js",
+    "nextjs"
+   ]
+  },
+  {
+   "id": "vue-js",
+   "name": "Vue.js",
+   "category": "frontend",
+   "aliases": [
+    "vue",
+    "vuejs"
+   ]
+  },
+  {
+   "id": "angular",
+   "name": "Angular",
+   "category": "frontend",
+   "aliases": [
+    "angular 2+",
+    "angularjs"
+   ]
+  },
+  {
+   "id": "html-css",
+   "name": "HTML/CSS",
+   "category": "frontend",
+   "aliases": [
+    "css",
+    "css3",
+    "html",
+    "html5"
+   ]
+  },
+  {
+   "id": "tailwind-css",
+   "name": "Tailwind CSS",
+   "category": "frontend",
+   "aliases": [
+    "tailwind",
+    "tailwindcss"
+   ]
+  },
+  {
+   "id": "redux",
+   "name": "Redux",
+   "category": "frontend",
+   "aliases": [
+    "redux toolkit"
+   ]
+  },
+  {
+   "id": "responsive-design",
+   "name": "Responsive Design",
+   "category": "frontend",
+   "aliases": [
+    "mobile-first design",
+    "responsive web"
+   ]
+  },
+  {
+   "id": "accessibility",
+   "name": "Accessibility",
+   "category": "frontend",
+   "aliases": [
+    "a11y",
+    "web accessibility"
+   ]
+  },
+  {
+   "id": "web-performance",
+   "name": "Web Performance",
+   "category": "frontend",
+   "aliases": [
+    "frontend performance",
+    "web vitals"
+   ]
+  },
+  {
+   "id": "vite",
+   "name": "Vite",
+   "category": "tools",
+   "aliases": [
+    "vitejs"
+   ]
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "category": "tools",
+   "aliases": [
+    "figma design"
+   ]
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI",
+   "category": "backend",
+   "aliases": [
+    "fast api"
+   ]
+  },
+  {
+   "id": "django",
+   "name": "Django",
+   "category": "backend",
+   "aliases": [
+    "django framework"
+   ]
+  },
+  {
+   "id": "flask",
+   "name": "Flask",
+   "category": "backend",
+   "aliases": [
+    "flask framework"
+   ]
+  },
+  {
+   "id": "node-js",
+   "name": "Node.js",
+   "category": "backend",
+   "aliases": [
+    "node",
+    "nodejs"
+   ]
+  },
+  {
+   "id": "express-js",
+   "name": "Express.js",
+   "category": "backend",
+   "aliases": [
+    "express",
+    "expressjs"
+   ]
+  },
+  {
+   "id": "spring-boot",
+   "name": "Spring Boot",
+   "category": "backend",
+   "aliases": [
+    "spring",
+    "springboot"
+   ]
+  },
+  {
+   "id": "rest-apis",
+   "name": "REST APIs",
+   "category": "backend",
+   "aliases": [
+    "rest",
+    "rest api",
+    "restful services",
+    "restful"
+   ]
+  },
+  {
+   "id": "graphql",
+   "name": "GraphQL",
+   "category": "backend",
+   "aliases": [
+    "graph ql"
+   ]
+  },
+  {
+   "id": "microservices",
+   "name": "Microservices",
+   "category": "backend",
+   "aliases": [
+    "microservice architecture"
+   ]
+  },
+  {
+   "id": "grpc",
+   "name": "gRPC",
+   "category": "backend",
+   "aliases": [
+    "grpc"
+   ]
+  },
+  {
+   "id": "authentication-authorization",
+   "name": "Authentication & Authorization",
+   "category": "backend",
+   "aliases": [
+    "auth",
+    "authentication",
+    "jwt",
+    "oauth"
+   ]
+  },
+  {
+   "id": "message-queues",
+   "name": "Message Queues",
+   "category": "backend",
+   "aliases": [
+    "kafka",
+    "message broker",
+    "rabbitmq"
+   ]
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "category": "databases",
+   "aliases": [
+    "redis cache"
+   ]
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "category": "backend",
+   "aliases": [
+    "celery tasks"
+   ]
+  },
+  {
+   "id": "websockets",
+   "name": "WebSockets",
+   "category": "backend",
+   "aliases": [
+    "websocket"
+   ]
+  },
+  {
+   "id": "pandas",
+   "name": "Pandas",
+   "category": "data",
+   "aliases": [
+    "python pandas"
+   ]
+  },
+  {
+   "id": "numpy",
+   "name": "NumPy",
+   "category": "data",
+   "aliases": [
+    "numpy arrays"
+   ]
+  },
+  {
+   "id": "data-analysis",
+   "name": "Data Analysis",
+   "category": "data",
+   "aliases": [
+    "eda",
+    "exploratory data analysis"
+   ]
+  },
+  {
+   "id": "data-visualization",
+   "name": "Data Visualization",
+   "category": "data",
+   "aliases": [
+    "charts",
+    "dataviz"
+   ]
+  },
+  {
+   "id": "statistics",
+   "name": "Statistics",
+   "category": "data",
+   "aliases": [
+    "probability and statistics",
+    "statistical analysis"
+   ]
+  },
+  {
+   "id": "a-b-testing",
+   "name": "A/B Testing",
+   "category": "data",
+   "aliases": [
+    "ab testing",
+    "split testing"
+   ]
+  },
+  {
+   "id": "etl",
+   "name": "ETL",
+   "category": "data",
+   "aliases": [
+    "data pipelines",
+    "extract transform load"
+   ]
+  },
+  {
+   "id": "data-warehousing",
+   "name": "Data Warehousing",
+   "category": "data",
+   "aliases": [
+    "data warehouse"
+   ]
+  },
+  {
+   "id": "airflow",
+   "name": "Airflow",
+   "category": "data",
+   "aliases": [
+    "apache airflow"
+   ]
+  },
+  {
+   "id": "dbt",
+   "name": "dbt",
+   "category": "data",
+   "aliases": [
+    "data build tool"
+   ]
+  },
+  {
+   "id": "spark",
+   "name": "Spark",
+   "category": "data",
+   "aliases": [
+    "apache spark",
+    "pyspark"
+   ]
+  },
+  {
+   "id": "excel",
+   "name": "Excel",
+   "category": "data",
+   "aliases": [
+    "microsoft excel",
+    "spreadsheets",
+    "ms excel"
+   ]
+  },
+  {
+   "id": "tableau",
+   "name": "Tableau",
+   "category": "data",
+   "aliases": [
+    "tableau desktop"
+   ]
+  },
+  {
+   "id": "power-bi",
+   "name": "Power BI",
+   "category": "data",
+   "aliases": [
+    "powerbi"
+   ]
+  },
+  {
+   "id": "data-modeling",
+   "name": "Data Modeling",
+   "category": "data",
+   "aliases": [
+    "dimensional modeling",
+    "star schema"
+   ]
+  },
+  {
+   "id": "machine-learning",
+   "name": "Machine Learning",
+   "category": "ai_ml",
+   "aliases": [
+    "machine-learning",
+    "ml"
+   ]
+  },
+  {
+   "id": "deep-learning",
+   "name": "Deep Learning",
+   "category": "ai_ml",
+   "aliases": [
+    "dl",
+    "neural networks"
+   ]
+  },
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "category": "ai_ml",
+   "aliases": [
+    "pytorch framework",
+    "torch"
+   ]
+  },
+  {
+   "id": "tensorflow",
+   "name": "TensorFlow",
+   "category": "ai_ml",
+   "aliases": [
+    "tensorflow 2",
+    "tf"
+   ]
+  },
+  {
+   "id": "scikit-learn",
+   "name": "scikit-learn",
+   "category": "ai_ml",
+   "aliases": [
+    "scikit learn",
+    "sklearn"
+   ]
+  },
+  {
+   "id": "nlp",
+   "name": "NLP",
+   "category": "ai_ml",
+   "aliases": [
+    "natural language processing"
+   ]
+  },
+  {
+   "id": "computer-vision",
+   "name": "Computer Vision",
+   "category": "ai_ml",
+   "aliases": [
+    "cv",
+    "image recognition"
+   ]
+  },
+  {
+   "id": "llms",
+   "name": "LLMs",
+   "category": "ai_ml",
+   "aliases": [
+    "large language models",
+    "llm"
+   ]
+  },
+  {
+   "id": "prompt-engineering",
+   "name": "Prompt Engineering",
+   "category": "ai_ml",
+   "aliases": [
+    "prompt design"
+   ]
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "category": "ai_ml",
+   "aliases": [
+    "retrieval augmented generation"
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps",
+   "category": "ai_ml",
+   "aliases": [
+    "ml ops",
+    "mlops"
+   ]
+  },
+  {
+   "id": "hugging-face",
+   "name": "Hugging Face",
+   "category": "ai_ml",
+   "aliases": [
+    "hf transformers",
+    "huggingface"
+   ]
+  },
+  {
+   "id": "fine-tuning",
+   "name": "Fine-tuning",
+   "category": "ai_ml",
+   "aliases": [
+    "finetuning",
+    "lora",
+    "qlora",
+    "peft"
+   ]
+  },
+  {
+   "id": "model-evaluation",
+   "name": "Model Evaluation",
+   "category": "ai_ml",
+   "aliases": [
+    "evaluation metrics",
+    "model metrics"
+   ]
+  },
+  {
+   "id": "reinforcement-learning",
+   "name": "Reinforcement Learning",
+   "category": "ai_ml",
+   "aliases": [
+    "rl"
+   ]
+  },
+  {
+   "id": "generative-ai",
+   "name": "Generative AI",
+   "category": "ai_ml",
+   "aliases": [
+    "gen ai",
+    "genai"
+   ]
+  },
+  {
+   "id": "transformers",
+   "name": "Transformers",
+   "category": "ai_ml",
+   "aliases": [
+    "attention models",
+    "transformer architecture"
+   ]
+  },
+  {
+   "id": "langchain",
+   "name": "LangChain",
+   "category": "ai_ml",
+   "aliases": [
+    "lang chain"
+   ]
+  },
+  {
+   "id": "opencv",
+   "name": "OpenCV",
+   "category": "ai_ml",
+   "aliases": [
+    "opencv python"
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "category": "cloud",
+   "aliases": [
+    "amazon web services"
+   ]
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "category": "cloud",
+   "aliases": [
+    "microsoft azure"
+   ]
+  },
+  {
+   "id": "gcp",
+   "name": "GCP",
+   "category": "cloud",
+   "aliases": [
+    "google cloud",
+    "google cloud platform"
+   ]
+  },
+  {
+   "id": "docker",
+   "name": "Docker",
+   "category": "devops",
+   "aliases": [
+    "containerization",
+    "containers"
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "category": "devops",
+   "aliases": [
+    "k8s",
+    "kube",
+    "kubectl",
+    "k8s cluster"
+   ]
+  },
+  {
+   "id": "terraform",
+   "name": "Terraform",
+   "category": "devops",
+   "aliases": [
+    "iac",
+    "infrastructure as code"
+   ]
+  },
+  {
+   "id": "ci-cd",
+   "name": "CI/CD",
+   "category": "devops",
+   "aliases": [
+    "continuous delivery",
+    "continuous integration",
+    "ci cd"
+   ]
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "category": "tools",
+   "aliases": [
+    "linux administration",
+    "unix"
+   ]
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "category": "tools",
+   "aliases": [
+    "git version control",
+    "version control"
+   ]
+  },
+  {
+   "id": "github-actions",
+   "name": "GitHub Actions",
+   "category": "devops",
+   "aliases": [
+    "github workflows",
+    "gh actions"
+   ]
+  },
+  {
+   "id": "jenkins",
+   "name": "Jenkins",
+   "category": "devops",
+   "aliases": [
+    "jenkins ci"
+   ]
+  },
+  {
+   "id": "monitoring-observability",
+   "name": "Monitoring & Observability",
+   "category": "devops",
+   "aliases": [
+    "grafana",
+    "observability",
+    "prometheus"
+   ]
+  },
+  {
+   "id": "serverless",
+   "name": "Serverless",
+   "category": "cloud",
+   "aliases": [
+    "aws lambda",
+    "lambda functions"
+   ]
+  },
+  {
+   "id": "nginx",
+   "name": "Nginx",
+   "category": "devops",
+   "aliases": [
+    "nginx server"
+   ]
+  },
+  {
+   "id": "ansible",
+   "name": "Ansible",
+   "category": "devops",
+   "aliases": [
+    "ansible automation"
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity",
+   "category": "security",
+   "aliases": [
+    "information security",
+    "infosec",
+    "security"
+   ]
+  },
+  {
+   "id": "penetration-testing",
+   "name": "Penetration Testing",
+   "category": "security",
+   "aliases": [
+    "ethical hacking",
+    "pen testing",
+    "pentesting",
+    "pentest",
+    "pen-test"
+   ]
+  },
+  {
+   "id": "network-security",
+   "name": "Network Security",
+   "category": "security",
+   "aliases": [
+    "network defense"
+   ]
+  },
+  {
+   "id": "cryptography",
+   "name": "Cryptography",
+   "category": "security",
+   "aliases": [
+    "crypto fundamentals"
+   ]
+  },
+  {
+   "id": "siem",
+   "name": "SIEM",
+   "category": "security",
+   "aliases": [
+    "security information and event management",
+    "splunk"
+   ]
+  },
+  {
+   "id": "incident-response",
+   "name": "Incident Response",
+   "category": "security",
+   "aliases": [
+    "incident handling",
+    "ir"
+   ]
+  },
+  {
+   "id": "owasp",
+   "name": "OWASP",
+   "category": "security",
+   "aliases": [
+    "owasp top 10"
+   ]
+  },
+  {
+   "id": "threat-modeling",
+   "name": "Threat Modeling",
+   "category": "security",
+   "aliases": [
+    "threat model"
+   ]
+  },
+  {
+   "id": "burp-suite",
+   "name": "Burp Suite",
+   "category": "security",
+   "aliases": [
+    "burp"
+   ]
+  },
+  {
+   "id": "wireshark",
+   "name": "Wireshark",
+   "category": "security",
+   "aliases": [
+    "packet analysis"
+   ]
+  },
+  {
+   "id": "vulnerability-assessment",
+   "name": "Vulnerability Assessment",
+   "category": "security",
+   "aliases": [
+    "vulnerability scanning"
+   ]
+  },
+  {
+   "id": "compliance",
+   "name": "Compliance",
+   "category": "security",
+   "aliases": [
+    "grc",
+    "iso 27001",
+    "nist"
+   ]
+  },
+  {
+   "id": "tcp-ip",
+   "name": "TCP/IP",
+   "category": "networking",
+   "aliases": [
+    "internet protocols",
+    "tcp ip"
+   ]
+  },
+  {
+   "id": "dns",
+   "name": "DNS",
+   "category": "networking",
+   "aliases": [
+    "domain name system"
+   ]
+  },
+  {
+   "id": "routing-switching",
+   "name": "Routing & Switching",
+   "category": "networking",
+   "aliases": [
+    "ccna",
+    "routing",
+    "switching"
+   ]
+  },
+  {
+   "id": "firewalls",
+   "name": "Firewalls",
+   "category": "networking",
+   "aliases": [
+    "firewall configuration"
+   ]
+  },
+  {
+   "id": "vpn",
+   "name": "VPN",
+   "category": "networking",
+   "aliases": [
+    "virtual private network"
+   ]
+  },
+  {
+   "id": "sdn",
+   "name": "SDN",
+   "category": "networking",
+   "aliases": [
+    "software defined networking"
+   ]
+  },
+  {
+   "id": "network-automation",
+   "name": "Network Automation",
+   "category": "networking",
+   "aliases": [
+    "netdevops",
+    "network programmability"
+   ]
+  },
+  {
+   "id": "5g",
+   "name": "5G",
+   "category": "networking",
+   "aliases": [
+    "5g networks"
+   ]
+  },
+  {
+   "id": "wireless-networking",
+   "name": "Wireless Networking",
+   "category": "networking",
+   "aliases": [
+    "wifi",
+    "wireless"
+   ]
+  },
+  {
+   "id": "cisco-packet-tracer",
+   "name": "Cisco Packet Tracer",
+   "category": "networking",
+   "aliases": [
+    "packet tracer"
+   ]
+  },
+  {
+   "id": "embedded-c",
+   "name": "Embedded C",
+   "category": "embedded",
+   "aliases": [
+    "embedded c programming"
+   ]
+  },
+  {
+   "id": "microcontrollers",
+   "name": "Microcontrollers",
+   "category": "embedded",
+   "aliases": [
+    "arduino programming",
+    "mcu",
+    "stm32"
+   ]
+  },
+  {
+   "id": "rtos",
+   "name": "RTOS",
+   "category": "embedded",
+   "aliases": [
+    "freertos",
+    "real time operating system"
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "ARM",
+   "category": "embedded",
+   "aliases": [
+    "arm architecture",
+    "arm cortex"
+   ]
+  },
+  {
+   "id": "arduino",
+   "name": "Arduino",
+   "category": "embedded",
+   "aliases": [
+    "arduino"
+   ]
+  },
+  {
+   "id": "raspberry-pi",
+   "name": "Raspberry Pi",
+   "category": "embedded",
+   "aliases": [
+    "rpi"
+   ]
+  },
+  {
+   "id": "pcb-design",
+   "name": "PCB Design",
+   "category": "hardware",
+   "aliases": [
+    "kicad",
+    "pcb layout",
+    "pcb"
+   ]
+  },
+  {
+   "id": "fpga",
+   "name": "FPGA",
+   "category": "hardware",
+   "aliases": [
+    "field programmable gate array"
+   ]
+  },
+  {
+   "id": "digital-design",
+   "name": "Digital Design",
+   "category": "hardware",
+   "aliases": [
+    "digital logic",
+    "logic design"
+   ]
+  },
+  {
+   "id": "analog-circuits",
+   "name": "Analog Circuits",
+   "category": "hardware",
+   "aliases": [
+    "analog electronics"
+   ]
+  },
+  {
+   "id": "vlsi",
+   "name": "VLSI",
+   "category": "hardware",
+   "aliases": [
+    "very large scale integration"
+   ]
+  },
+  {
+   "id": "cadence",
+   "name": "Cadence",
+   "category": "hardware",
+   "aliases": [
+    "cadence virtuoso"
+   ]
+  },
+  {
+   "id": "synopsys",
+   "name": "Synopsys",
+   "category": "hardware",
+   "aliases": [
+    "synopsys tools"
+   ]
+  },
+  {
+   "id": "rtl-design",
+   "name": "RTL Design",
+   "category": "hardware",
+   "aliases": [
+    "register transfer level"
+   ]
+  },
+  {
+   "id": "timing-analysis",
+   "name": "Timing Analysis",
+   "category": "hardware",
+   "aliases": [
+    "sta",
+    "static timing analysis"
+   ]
+  },
+  {
+   "id": "semiconductor-devices",
+   "name": "Semiconductor Devices",
+   "category": "hardware",
+   "aliases": [
+    "semiconductor physics"
+   ]
+  },
+  {
+   "id": "hardware-debugging",
+   "name": "Hardware Debugging",
+   "category": "embedded",
+   "aliases": [
+    "board bring-up",
+    "oscilloscope debugging"
+   ]
+  },
+  {
+   "id": "embedded-linux",
+   "name": "Embedded Linux",
+   "category": "embedded",
+   "aliases": [
+    "linux on embedded",
+    "yocto"
+   ]
+  },
+  {
+   "id": "cad-solidworks",
+   "name": "CAD (SolidWorks)",
+   "category": "hardware",
+   "aliases": [
+    "cad",
+    "solidworks"
+   ]
+  },
+  {
+   "id": "ros",
+   "name": "ROS",
+   "category": "robotics",
+   "aliases": [
+    "robot operating system",
+    "ros2"
+   ]
+  },
+  {
+   "id": "robotics",
+   "name": "Robotics",
+   "category": "robotics",
+   "aliases": [
+    "robotics engineering"
+   ]
+  },
+  {
+   "id": "kinematics",
+   "name": "Kinematics",
+   "category": "robotics",
+   "aliases": [
+    "robot kinematics"
+   ]
+  },
+  {
+   "id": "control-systems",
+   "name": "Control Systems",
+   "category": "robotics",
+   "aliases": [
+    "control theory",
+    "pid control"
+   ]
+  },
+  {
+   "id": "sensor-fusion",
+   "name": "Sensor Fusion",
+   "category": "robotics",
+   "aliases": [
+    "kalman filter",
+    "state estimation"
+   ]
+  },
+  {
+   "id": "slam",
+   "name": "SLAM",
+   "category": "robotics",
+   "aliases": [
+    "simultaneous localization and mapping"
+   ]
+  },
+  {
+   "id": "plc",
+   "name": "PLC",
+   "category": "robotics",
+   "aliases": [
+    "programmable logic controller"
+   ]
+  },
+  {
+   "id": "scada",
+   "name": "SCADA",
+   "category": "robotics",
+   "aliases": [
+    "scada systems"
+   ]
+  },
+  {
+   "id": "mqtt",
+   "name": "MQTT",
+   "category": "iot",
+   "aliases": [
+    "mqtt protocol"
+   ]
+  },
+  {
+   "id": "iot-protocols",
+   "name": "IoT Protocols",
+   "category": "iot",
+   "aliases": [
+    "coap",
+    "iot protocols",
+    "zigbee"
+   ]
+  },
+  {
+   "id": "edge-computing",
+   "name": "Edge Computing",
+   "category": "iot",
+   "aliases": [
+    "edge ai",
+    "edge devices"
+   ]
+  },
+  {
+   "id": "playwright",
+   "name": "Playwright",
+   "category": "tools",
+   "aliases": [
+    "playwright testing"
+   ]
+  },
+  {
+   "id": "selenium",
+   "name": "Selenium",
+   "category": "tools",
+   "aliases": [
+    "selenium webdriver"
+   ]
+  },
+  {
+   "id": "test-automation",
+   "name": "Test Automation",
+   "category": "tools",
+   "aliases": [
+    "automated testing",
+    "qa automation"
+   ]
+  },
+  {
+   "id": "react-native",
+   "name": "React Native",
+   "category": "frontend",
+   "aliases": [
+    "reactnative"
+   ]
+  },
+  {
+   "id": "material-design",
+   "name": "Material Design",
+   "category": "frontend",
+   "aliases": [
+    "m3",
+    "material ui"
+   ]
+  },
+  {
+   "id": "communication",
+   "name": "Communication",
+   "category": "soft",
+   "aliases": [
+    "verbal communication",
+    "written communication"
+   ]
+  },
+  {
+   "id": "teamwork",
+   "name": "Teamwork",
+   "category": "soft",
+   "aliases": [
+    "collaboration"
+   ]
+  },
+  {
+   "id": "problem-solving",
+   "name": "Problem Solving",
+   "category": "soft",
+   "aliases": [
+    "analytical thinking"
+   ]
+  },
+  {
+   "id": "project-management",
+   "name": "Project Management",
+   "category": "soft",
+   "aliases": [
+    "pm",
+    "project planning"
+   ]
+  },
+  {
+   "id": "agile-scrum",
+   "name": "Agile/Scrum",
+   "category": "soft",
+   "aliases": [
+    "agile",
+    "scrum"
+   ]
+  },
+  {
+   "id": "technical-writing",
+   "name": "Technical Writing",
+   "category": "soft",
+   "aliases": [
+    "documentation writing"
+   ]
+  },
+  {
+   "id": "leadership",
+   "name": "Leadership",
+   "category": "soft",
+   "aliases": [
+    "team leadership"
+   ]
+  },
+  {
+   "id": "presentation",
+   "name": "Presentation",
+   "category": "soft",
+   "aliases": [
+    "public speaking"
+   ]
+  },
+  {
+   "id": "critical-thinking",
+   "name": "Critical Thinking",
+   "category": "soft",
+   "aliases": [
+    "analysis"
+   ]
+  },
+  {
+   "id": "time-management",
+   "name": "Time Management",
+   "category": "soft",
+   "aliases": [
+    "prioritization"
+   ]
+  },
+  {
+   "id": "adaptability",
+   "name": "Adaptability",
+   "category": "soft",
+   "aliases": [
+    "learning agility"
+   ]
+  },
+  {
+   "id": "customer-focus",
+   "name": "Customer Focus",
+   "category": "soft",
+   "aliases": [
+    "client communication"
+   ]
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL",
+   "category": "databases",
+   "aliases": [
+    "mysql 8",
+    "mysql",
+    "mariadb"
+   ]
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL",
+   "category": "databases",
+   "aliases": [
+    "postgres",
+    "psql",
+    "postgresql"
+   ]
+  },
+  {
+   "id": "mongodb",
+   "name": "MongoDB",
+   "category": "databases",
+   "aliases": [
+    "mongo",
+    "mongodb"
+   ]
+  },
+  {
+   "id": "postman",
+   "name": "Postman",
+   "category": "tools",
+   "aliases": [
+    "postman api client",
+    "postman"
+   ]
+  },
+  {
+   "id": "unity",
+   "name": "Unity",
+   "category": "tools",
+   "aliases": [
+    "unity engine",
+    "unity3d",
+    "unity"
+   ]
+  },
+  {
+   "id": "nmap",
+   "name": "Nmap",
+   "category": "security",
+   "aliases": [
+    "network mapper",
+    "nmap"
+   ]
+  },
+  {
+   "id": "hashcat",
+   "name": "Hashcat",
+   "category": "security",
+   "aliases": [
+    "hash cracking",
+    "hashcat"
+   ]
+  },
+  {
+   "id": "keras",
+   "name": "Keras",
+   "category": "ai_ml",
+   "aliases": [
+    "tf.keras",
+    "keras"
+   ]
+  },
+  {
+   "id": "matplotlib",
+   "name": "Matplotlib",
+   "category": "data",
+   "aliases": [
+    "pyplot",
+    "matplotlib"
+   ]
+  },
+  {
+   "id": "ui/ux design",
+   "name": "UI/UX Design",
+   "category": "soft",
+   "aliases": [
+    "ux design",
+    "ui design",
+    "ui/ux design"
+   ]
+  },
+  {
+   "id": "game development",
+   "name": "Game Development",
+   "category": "soft",
+   "aliases": [
+    "gamedev",
+    "game development"
+   ]
+  },
+  {
+   "id": "api design",
+   "name": "API Design",
+   "category": "backend",
+   "aliases": [
+    "api architecture",
+    "api design"
+   ]
+  }
+ ]
+}

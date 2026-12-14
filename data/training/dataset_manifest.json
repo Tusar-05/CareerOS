@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "total_examples": 840,
+  "train_count": 682,
+  "eval_count": 158,
+  "eval_clusters": [
+    "ambig-8",
+    "ambig-9",
+    "domain-8",
+    "domain-9",
+    "norm-18",
+    "norm-19"
+  ],
+  "task_counts_total": {
+    "ambiguity_and_gaps": 160,
+    "grounded_explanation": 160,
+    "profile_extraction": 160,
+    "project_to_skill": 200,
+    "skill_normalization": 160
+  },
+  "disjoint_from_student_profiles_csv": true,
+  "train_sha256": "380c2e351874a84b65315e3e5504cd18610f56699af15fcb6ee3cf073a5d3a9c",
+  "eval_sha256": "0946b920443aa5a38c49ec94afe0fa251ffefcdece0bf54082db4d7c499b48cc"
+}
