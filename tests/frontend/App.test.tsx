@@ -120,6 +120,7 @@ describe('CareerOS Frontend App', () => {
         else if (u.includes('/career/gaps')) payload = { student_id: 'S001', role_id: 'backend-developer', role_title: 'Backend Developer', requirements: [], summary: { verified_count: 1, unverified_count: 0, unknown_count: 3, confirmed_gap_count: 0, compatibility_score: 95, evidence_coverage: 35.7 }, explanation: 'Gap summary' };
         else if (u.includes('/career/roadmap')) payload = { student_id: 'S001', role_id: 'backend-developer', role_title: 'Backend Developer', total_estimated_hours: 8, estimated_weeks: 1, weekly_hours: 10, steps: [], coverage_limitations: [], explanation: 'Roadmap' };
         else if (u.includes('/interview/readiness')) payload = { student_id: 'S001', role_id: 'backend-developer', role_title: 'Backend Developer', readiness_score: 52, readiness_tier: 'Developing', verified_strengths: ['Python'], verification_needed: [], confirmed_gaps: [], unknown_areas: ['FastAPI'], likely_interview_topics: [], preparation_actions: [], limitations: [] };
+        else if (u.includes('/assistant/chat')) payload = { student_id: 'S001', reply: 'You match Backend Developer at 95.0% based on verified Python evidence.', provider_used: 'finetuned_local', model_name: 'Qwen2.5-3B', suggested_tab: 'roadmap', suggested_role_id: 'backend-developer', suggested_followups: ['Which skills should I verify next?'], detected_skills: [], updated_twin: null, citations: ['Backend Developer: 95.0% compatibility'] };
         return new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
       })
     );
@@ -146,5 +147,25 @@ describe('CareerOS Frontend App', () => {
     // Navigate to Skill Gaps
     fireEvent.click(screen.getByRole('button', { name: /^Skill Gaps$/i }));
     expect(screen.getByText(/Skill-Gap Analysis/i)).toBeInTheDocument();
+  });
+
+  it('opens CareerLM AI Advisor drawer, chats naturally, and displays plain-English onboarding', async () => {
+    render(<App />);
+    expect(await screen.findByText(/CareerOS — Turn Student Evidence Into Clear Career Pathways/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Open CareerLM AI Chat/i }));
+    expect(await screen.findByRole('dialog', { name: /CareerLM AI Career Advisor/i })).toBeInTheDocument();
+
+    const chatInput = screen.getByLabelText('Ask CareerLM Input');
+    fireEvent.change(chatInput, { target: { value: 'Why am I matched with Backend Developer?' } });
+    fireEvent.click(screen.getByLabelText('Send Message'));
+
+    expect(
+      await screen.findByText(/You match Backend Developer at 95.0% based on verified Python evidence\./i)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('Close CareerLM Advisor'));
+    fireEvent.click(screen.getByRole('button', { name: /^Onboarding$/i }));
+    expect(await screen.findByText(/Describe in Plain English/i)).toBeInTheDocument();
   });
 });

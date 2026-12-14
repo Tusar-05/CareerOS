@@ -11,12 +11,22 @@ const STYLES: Record<SkillStatus, string> = {
   CONFIRMED_GAP: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40',
 };
 
+const DESCRIPTIONS: Record<SkillStatus, string> = {
+  ASSESSED: 'Verified by passing a CareerOS skill assessment.',
+  DEMONSTRATED: 'Backed by concrete project or work experience evidence.',
+  CERTIFIED: 'Backed by a completed certification.',
+  SELF_REPORTED: 'Listed by you, not yet backed by a project or assessment.',
+  UNVERIFIED: 'Mentioned as in-progress or awaiting proof.',
+  UNKNOWN: 'Not mentioned yet — never penalized as a gap.',
+  CONFIRMED_GAP: 'Explicitly noted as an area you have not learned yet.',
+};
+
 export const StatusBadge: React.FC<{ status: SkillStatus; hypothetical?: boolean }> = ({
   status,
   hypothetical,
 }) => {
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex items-center gap-1" title={DESCRIPTIONS[status]}>
       <span
         className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${STYLES[status]}`}
       >

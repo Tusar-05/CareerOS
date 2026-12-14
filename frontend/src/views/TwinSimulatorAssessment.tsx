@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Award,
+  Bot,
   CheckCircle2,
   FlaskConical,
   ClipboardCheck,
@@ -467,6 +468,7 @@ interface InterviewProps {
   roles: Array<{ role_id: string; role_title: string }>;
   selectedRoleId: string;
   onSelectRole: (id: string) => void;
+  onAskAssistant?: (prompt?: string) => void;
 }
 
 export const InterviewReadinessView: React.FC<InterviewProps> = ({
@@ -474,6 +476,7 @@ export const InterviewReadinessView: React.FC<InterviewProps> = ({
   roles,
   selectedRoleId,
   onSelectRole,
+  onAskAssistant,
 }) => {
   return (
     <div className="space-y-6">
@@ -486,17 +489,31 @@ export const InterviewReadinessView: React.FC<InterviewProps> = ({
             Readiness score combines verified required coverage, evidence completeness, and assessment pass rate.
           </p>
         </div>
-        <select
-          value={selectedRoleId}
-          onChange={(e) => onSelectRole(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium"
-        >
-          {roles.map((r) => (
-            <option key={r.role_id} value={r.role_id}>
-              {r.role_title}
-            </option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          {onAskAssistant && readiness && (
+            <button
+              onClick={() =>
+                onAskAssistant(
+                  `How ready am I for a ${readiness.role_title} interview, and what topics should I prepare first?`
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-400/50 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold"
+            >
+              <Bot className="w-3.5 h-3.5 text-indigo-500" /> Ask CareerLM
+            </button>
+          )}
+          <select
+            value={selectedRoleId}
+            onChange={(e) => onSelectRole(e.target.value)}
+            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium"
+          >
+            {roles.map((r) => (
+              <option key={r.role_id} value={r.role_id}>
+                {r.role_title}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {readiness && (

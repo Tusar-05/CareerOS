@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -29,9 +30,14 @@ def _extract_json_block(raw: str) -> Any:
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        obj_match = re.search(r"(\{[\s\S]*\}|\[[\s\S]*\])", text)
-        if obj_match:
-            return json.loads(obj_match.group(1))
+        decoder = json.JSONDecoder()
+        for idx, ch in enumerate(text):
+            if ch in "{[":
+                try:
+                    obj, _ = decoder.raw_decode(text, idx)
+                    return obj
+                except json.JSONDecodeError:
+                    continue
         raise
 
 
@@ -126,8 +132,7 @@ def _validate_llm_profile_output(
         if b_sk.canonical_skill not in by_skill:
             by_skill[b_sk.canonical_skill] = b_sk
         elif b_sk.evidence_status == SkillStatus.CONFIRMED_GAP and by_skill[b_sk.canonical_skill].evidence_status != SkillStatus.CONFIRMED_GAP:
-            if by_skill[b_sk.canonical_skill].evidence_status in (SkillStatus.UNKNOWN, SkillStatus.UNVERIFIED):
-                by_skill[b_sk.canonical_skill] = b_sk
+            by_skill[b_sk.canonical_skill] = b_sk
 
     validated_skills = sorted(by_skill.values(), key=lambda s: s.canonical_skill)
     if not validated_skills and baseline.extracted_skills:
@@ -147,6 +152,90 @@ def _validate_llm_profile_output(
         ),
         True,
     )
+
+
+_VALID_CHAT_TABS = {
+    "landing",
+    "onboarding",
+    "analysis",
+    "dashboard",
+    "recommendations",
+    "graph",
+    "gaps",
+    "roadmap",
+    "twin",
+    "whatif",
+    "assessment",
+    "interview",
+}
+
+
+def _build_chat_messages(
+    message: str,
+    context: dict[str, Any],
+    history: list[dict[str, str]] | None = None,
+) -> list[dict[str, str]]:
+    sys_prompt = (
+        "You are CareerLM, the friendly, honest AI Career Advisor inside CareerOS. "
+        "Answer the student's question in warm, clear, everyday language grounded STRICTLY in the supplied Career Twin JSON context. "
+        "Never invent compatibility numbers, skills, URLs, or hiring guarantees. "
+        "Keep UNKNOWN skills distinct from CONFIRMED_GAP skills. "
+        "Return ONLY valid JSON: "
+        '{"reply": "<concise helpful 2-4 sentence response>", '
+        '"suggested_tab": "<dashboard|recommendations|gaps|roadmap|whatif|assessment|interview|graph|analysis or null>", '
+        '"suggested_followups": ["<short follow-up 1>", "<short follow-up 2>"]}.'
+    )
+    msgs: list[dict[str, str]] = [{"role": "system", "content": sys_prompt}]
+    for h in (history or [])[-4:]:
+        role = h.get("role", "user")
+        if role in ("user", "assistant") and h.get("content"):
+            msgs.append({"role": role, "content": str(h["content"])[:500]})
+    user_payload = json.dumps({"student_context": context, "question": message}, ensure_ascii=False)
+    msgs.append({"role": "user", "content": user_payload})
+    return msgs
+
+
+def _coerce_chat_result(
+    raw_text: str,
+    baseline: dict[str, Any],
+    provider_name: str,
+) -> tuple[dict[str, Any], bool]:
+    text = (raw_text or "").strip()
+    if not text:
+        return baseline, False
+    try:
+        parsed = _extract_json_block(text)
+        if isinstance(parsed, dict) and isinstance(parsed.get("reply"), str) and parsed["reply"].strip():
+            tab_raw = parsed.get("suggested_tab")
+            tab = str(tab_raw).strip().lower() if tab_raw and str(tab_raw).strip().lower() in _VALID_CHAT_TABS else baseline.get("suggested_tab")
+            followups_raw = parsed.get("suggested_followups")
+            followups = (
+                [str(x).strip() for x in followups_raw if str(x).strip()][:3]
+                if isinstance(followups_raw, list) and followups_raw
+                else baseline.get("suggested_followups", [])
+            )
+            return (
+                {
+                    "reply": parsed["reply"].strip(),
+                    "suggested_tab": tab,
+                    "suggested_followups": followups,
+                    "provider_used": provider_name,
+                },
+                True,
+            )
+        return baseline, False
+    except Exception:
+        if not text.startswith("{") and len(text) >= 15:
+            return (
+                {
+                    "reply": text,
+                    "suggested_tab": baseline.get("suggested_tab"),
+                    "suggested_followups": baseline.get("suggested_followups", []),
+                    "provider_used": provider_name,
+                },
+                True,
+            )
+        return baseline, False
 
 
 class OpenAICompatibleProvider:
@@ -231,6 +320,26 @@ class OpenAICompatibleProvider:
         except Exception:
             return baseline, False
 
+    def chat_reply(
+        self,
+        message: str,
+        context: dict[str, Any],
+        history: list[dict[str, str]] | None = None,
+    ) -> tuple[dict[str, Any], bool]:
+        baseline = self.fallback.chat_reply(message, context, history)
+        try:
+            msgs = _build_chat_messages(message, context, history)
+            headers = {"Content-Type": "application/json"}
+            if self.api_key:
+                headers["Authorization"] = f"Bearer {self.api_key}"
+            body = {"model": self.model, "messages": msgs, "temperature": 0.2, "max_tokens": 450}
+            resp = requests.post(f"{self.base_url}/chat/completions", headers=headers, json=body, timeout=self.timeout_seconds)
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+            return _coerce_chat_result(content, baseline, "openai_compatible")
+        except Exception:
+            return baseline, False
+
 
 class LocalTransformersProvider:
     """Local Hugging Face / QLoRA PEFT adapter inference provider (finetuned_local or base_llm)."""
@@ -243,60 +352,70 @@ class LocalTransformersProvider:
         self._model = None
         self._tokenizer = None
         self._load_error: str | None = None
+        self._lock = threading.Lock()
         self.mode_name = "finetuned_local" if (adapter_path and Path(adapter_path).exists()) else "base_llm"
 
     def _ensure_loaded(self) -> bool:
         if self._model is not None and self._tokenizer is not None:
             return True
-        if self._load_error is not None:
-            return False
-        try:
-            import torch
-            from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+        with self._lock:
+            if self._model is not None and self._tokenizer is not None:
+                return True
+            if self._load_error is not None:
+                return False
+            try:
+                import torch
+                from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
-            kwargs: dict[str, Any] = {"device_map": "auto"}
-            if torch.cuda.is_available():
-                if "bnb-4bit" not in self.base_model.lower():
-                    kwargs["quantization_config"] = BitsAndBytesConfig(
-                        load_in_4bit=True,
-                        bnb_4bit_quant_type="nf4",
-                        bnb_4bit_use_double_quant=True,
-                        bnb_4bit_compute_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16,
-                    )
+                kwargs: dict[str, Any] = {"device_map": {"": 0} if torch.cuda.is_available() else "auto"}
+                if torch.cuda.is_available():
+                    if "bnb-4bit" not in self.base_model.lower():
+                        kwargs["quantization_config"] = BitsAndBytesConfig(
+                            load_in_4bit=True,
+                            bnb_4bit_quant_type="nf4",
+                            bnb_4bit_use_double_quant=True,
+                            bnb_4bit_compute_dtype=torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16,
+                        )
+                    else:
+                        kwargs["dtype"] = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+
+                if self.adapter_path and Path(self.adapter_path).exists():
+                    from peft import PeftModel
+
+                    tok = AutoTokenizer.from_pretrained(self.adapter_path)
+                    base = AutoModelForCausalLM.from_pretrained(self.base_model, **kwargs)
+                    model = PeftModel.from_pretrained(base, self.adapter_path)
                 else:
-                    kwargs["torch_dtype"] = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+                    tok = AutoTokenizer.from_pretrained(self.base_model)
+                    model = AutoModelForCausalLM.from_pretrained(self.base_model, **kwargs)
+                model.eval()
+                self._tokenizer = tok
+                self._model = model
+                return True
+            except Exception as exc:
+                self._load_error = str(exc)
+                return False
 
-            if self.adapter_path and Path(self.adapter_path).exists():
-                from peft import PeftModel
-
-                tok = AutoTokenizer.from_pretrained(self.adapter_path)
-                base = AutoModelForCausalLM.from_pretrained(self.base_model, **kwargs)
-                model = PeftModel.from_pretrained(base, self.adapter_path)
-            else:
-                tok = AutoTokenizer.from_pretrained(self.base_model)
-                model = AutoModelForCausalLM.from_pretrained(self.base_model, **kwargs)
-            model.eval()
-            self._tokenizer = tok
-            self._model = model
-            return True
-        except Exception as exc:
-            self._load_error = str(exc)
-            return False
-
-    def generate_json(self, system_prompt: str, user_prompt: str) -> Any:
+    def generate_text(self, messages: list[dict[str, str]], max_new_tokens: int = 384) -> str:
         if not self._ensure_loaded():
             raise RuntimeError(self._load_error or "Local model unavailable")
         import torch
 
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ]
         prompt = self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = self._tokenizer(prompt, return_tensors="pt").to(self._model.device)
-        with torch.no_grad():
-            outputs = self._model.generate(**inputs, max_new_tokens=512, do_sample=False)
-        gen = self._tokenizer.decode(outputs[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
+        with self._lock:
+            inputs = self._tokenizer(prompt, return_tensors="pt").to(self._model.device)
+            with torch.no_grad():
+                outputs = self._model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+            return self._tokenizer.decode(outputs[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
+
+    def generate_json(self, system_prompt: str, user_prompt: str) -> Any:
+        gen = self.generate_text(
+            [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            max_new_tokens=512,
+        )
         return _extract_json_block(gen)
 
     def parse_profile(self, text_or_fields: str | dict[str, Any]) -> tuple[ProfileParseOutput, bool]:
@@ -304,8 +423,13 @@ class LocalTransformersProvider:
         if not self._ensure_loaded():
             return baseline, False
         raw_input = json.dumps(text_or_fields, ensure_ascii=False) if isinstance(text_or_fields, dict) else text_or_fields
+        sys_prompt = (
+            "Parse the student profile into canonical skills with verified vs unverified status."
+            if self.mode_name == "finetuned_local"
+            else _build_profile_prompt(self.taxonomy)
+        )
         try:
-            parsed = self.generate_json(_build_profile_prompt(self.taxonomy), raw_input)
+            parsed = self.generate_json(sys_prompt, raw_input)
             return _validate_llm_profile_output(parsed, raw_input, self.taxonomy, baseline, self.mode_name)
         except Exception:
             return baseline, False
@@ -314,9 +438,14 @@ class LocalTransformersProvider:
         baseline = self.fallback.explain_recommendation(facts)
         if not self._ensure_loaded():
             return baseline, False
+        sys_prompt = (
+            "Summarize the supplied role compatibility facts without inventing scores, URLs, or skills."
+            if self.mode_name == "finetuned_local"
+            else "Summarize these career match facts as JSON {summary, evidence_points, limitations}. Do not invent numbers."
+        )
         try:
             parsed = self.generate_json(
-                "Summarize these career match facts as JSON {summary, evidence_points, limitations}. Do not invent numbers.",
+                sys_prompt,
                 json.dumps(facts, ensure_ascii=False),
             )
             return (
@@ -330,3 +459,20 @@ class LocalTransformersProvider:
             )
         except Exception:
             return baseline, False
+
+    def chat_reply(
+        self,
+        message: str,
+        context: dict[str, Any],
+        history: list[dict[str, str]] | None = None,
+    ) -> tuple[dict[str, Any], bool]:
+        baseline = self.fallback.chat_reply(message, context, history)
+        if not self._ensure_loaded():
+            return baseline, False
+        try:
+            msgs = _build_chat_messages(message, context, history)
+            raw = self.generate_text(msgs, max_new_tokens=400)
+            return _coerce_chat_result(raw, baseline, self.mode_name)
+        except Exception:
+            return baseline, False
+

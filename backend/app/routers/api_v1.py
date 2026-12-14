@@ -12,6 +12,9 @@ from ..schemas.api import (
     AssessmentEvaluateResponse,
     AssessmentGenerateRequest,
     AssessmentGenerateResponse,
+    AssistantChatMessage,
+    AssistantChatRequest,
+    AssistantChatResponse,
     CareerGapsRequest,
     CareerGapsResponse,
     CareerMatchesRequest,
@@ -460,3 +463,149 @@ def interview_readiness(payload: InterviewReadinessRequest, request: Request) ->
         raise HTTPException(status_code=404, detail=f"Role '{payload.role_id}' not found")
     _, twin = res
     return evaluate_interview_readiness(twin, role)
+
+
+@router.post("/assistant/chat", response_model=AssistantChatResponse)
+def assistant_chat(payload: AssistantChatRequest, request: Request) -> AssistantChatResponse:
+    st = _state(request)
+    res = st.get_or_build_twin(payload.student_id)
+    if res is None:
+        raise HTTPException(status_code=404, detail=f"Student '{payload.student_id}' not found")
+    profile, twin = res
+
+    lm = get_careerlm()
+    detected_parse = lm.fallback.parse_profile(payload.message)
+    detected_skills = detected_parse.extracted_skills
+    updated_twin: CareerTwin | None = None
+
+    if payload.apply_profile_update:
+        updated_profile = profile.model_copy(deep=True)
+        prev_raw = (updated_profile.raw_text or "").strip()
+        updated_profile.raw_text = f"{prev_raw}\n{payload.message}".strip() if prev_raw else payload.message
+        new_skill_names = [s.canonical_skill for s in detected_skills if s.evidence_status.value != "CONFIRMED_GAP"]
+        updated_profile.skills = sorted(set(updated_profile.skills + new_skill_names))
+        st.repo.upsert_student(updated_profile)
+        rebuilt, _, _ = build_twin_from_profile(updated_profile)
+        # Preserve prior assessed skills from assessment history on the twin
+        assessed_map = {s.canonical_skill: s for s in twin.skills if s.evidence_status.value == "ASSESSED"}
+        for idx, sk in enumerate(rebuilt.skills):
+            if sk.canonical_skill in assessed_map and sk.evidence_status.value != "ASSESSED":
+                rebuilt.skills[idx] = assessed_map[sk.canonical_skill]
+        for cname, ask in assessed_map.items():
+            if all(s.canonical_skill != cname for s in rebuilt.skills):
+                rebuilt.skills.append(ask)
+        rebuilt.assessment_history = list(twin.assessment_history)
+        twin = st.repo.save_twin(rebuilt)
+        updated_twin = twin
+
+    matches = match_roles(twin, st.roles, top_k=5)
+    focused_match = (
+        next((m for m in matches if m.role_id == payload.role_id), None)
+        if payload.role_id
+        else (matches[0] if matches else None)
+    )
+    if focused_match is None and payload.role_id and payload.role_id in st.roles_by_id:
+        focused_all = match_roles(twin, [st.roles_by_id[payload.role_id]], top_k=1)
+        focused_match = focused_all[0] if focused_all else None
+
+    target_role = (
+        st.roles_by_id.get(payload.role_id)
+        if payload.role_id
+        else (st.roles_by_id.get(focused_match.role_id) if focused_match else None)
+    )
+    roadmap_summary: dict[str, object] = {}
+    readiness_summary: dict[str, object] = {}
+    if target_role is not None:
+        rm = build_roadmap(twin, target_role, st.resources, weekly_hours=10)
+        ir = evaluate_interview_readiness(twin, target_role)
+        roadmap_summary = {
+            "total_estimated_hours": rm.total_estimated_hours,
+            "estimated_weeks": rm.estimated_weeks,
+            "steps": [
+                {
+                    "skill": s.skill,
+                    "priority_reason": s.priority_reason,
+                    "resource_title": s.resource.resource_title,
+                }
+                for s in rm.steps[:5]
+            ],
+        }
+        readiness_summary = {
+            "readiness_score": ir.readiness_score,
+            "readiness_tier": ir.readiness_tier,
+            "likely_interview_topics": ir.likely_interview_topics[:4],
+            "preparation_actions": ir.preparation_actions[:3],
+        }
+
+    verified = [s.canonical_skill for s in twin.skills if s.verification_status.value == "verified"]
+    unverified = [s.canonical_skill for s in twin.skills if s.verification_status.value == "unverified"]
+    confirmed_gaps = [s.canonical_skill for s in twin.skills if s.verification_status.value == "confirmed_gap"]
+    context = {
+        "student_id": twin.student_id,
+        "education": twin.education,
+        "academic_year": twin.academic_year,
+        "verified_skills": verified,
+        "unverified_skills": unverified,
+        "confirmed_gaps": confirmed_gaps,
+        "focused_role": (
+            {
+                "role_id": focused_match.role_id,
+                "role_title": focused_match.role_title,
+                "compatibility_score": focused_match.compatibility_score,
+                "evidence_coverage": focused_match.evidence_coverage,
+                "matched_required": focused_match.matched_required,
+                "unknown_skills": focused_match.unknown_skills[:8],
+                "confirmed_gaps": focused_match.confirmed_gaps,
+            }
+            if focused_match
+            else {}
+        ),
+        "top_roles": [
+            {"role_title": m.role_title, "compatibility_score": m.compatibility_score, "coverage": m.evidence_coverage}
+            for m in matches[:3]
+        ],
+        "roadmap_summary": roadmap_summary,
+        "readiness_summary": readiness_summary,
+    }
+
+    history_dicts = [{"role": h.role, "content": h.content} for h in payload.history]
+    chat_res = lm.chat(payload.message, context, history_dicts)
+    provider_used = str(chat_res.get("provider_used", lm.provider_used))
+    model_name = (
+        os.getenv("CAREERLM_BASE_MODEL", "unsloth/Qwen2.5-3B-Instruct-bnb-4bit")
+        if provider_used in ("finetuned_local", "base_llm")
+        else (os.getenv("CAREERLM_OPENAI_MODEL", "local-model") if provider_used == "openai_compatible" else "careerlm-rule-taxonomy-v1.1")
+    )
+
+    citations: list[str] = []
+    if focused_match:
+        citations.append(
+            f"{focused_match.role_title}: {focused_match.compatibility_score:.1f}% compatibility ({focused_match.evidence_coverage:.1f}% coverage)"
+        )
+    if verified:
+        citations.append(f"Verified skills ({len(verified)}): {', '.join(verified[:5])}")
+    if readiness_summary:
+        citations.append(
+            f"Interview readiness: {readiness_summary['readiness_score']}/100 ({readiness_summary['readiness_tier']})"
+        )
+
+    reply_text = str(chat_res.get("reply", ""))
+    if updated_twin is not None and detected_skills:
+        reply_text = (
+            f"Updated {twin.student_id}'s Career Twin with {len(detected_skills)} skill signal(s) "
+            f"({', '.join(s.canonical_skill for s in detected_skills)}). " + reply_text
+        )
+
+    return AssistantChatResponse(
+        student_id=twin.student_id,
+        reply=reply_text,
+        provider_used=provider_used,
+        model_name=model_name,
+        suggested_tab=chat_res.get("suggested_tab"),
+        suggested_role_id=focused_match.role_id if focused_match else None,
+        suggested_followups=list(chat_res.get("suggested_followups", [])),
+        detected_skills=detected_skills,
+        updated_twin=updated_twin,
+        citations=citations,
+    )
+

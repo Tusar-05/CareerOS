@@ -344,3 +344,21 @@ export interface ResumeUploadResponse {
   ambiguities: string[];
   provider_used: string;
 }
+
+export interface AssistantChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface AssistantChatResponse {
+  student_id: string;
+  reply: string;
+  provider_used: string;
+  model_name: string;
+  suggested_tab?: string | null;
+  suggested_role_id?: string | null;
+  suggested_followups: string[];
+  detected_skills: ExtractedSkill[];
+  updated_twin?: CareerTwin | null;
+  citations: string[];
+}

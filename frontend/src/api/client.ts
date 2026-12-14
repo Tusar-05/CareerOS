@@ -123,4 +123,15 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ student_id, role_id }),
     }),
+  assistantChat: (payload: {
+    student_id: string;
+    message: string;
+    role_id?: string;
+    history?: Array<{ role: 'user' | 'assistant'; content: string }>;
+    apply_profile_update?: boolean;
+  }) =>
+    request<import('../types/api').AssistantChatResponse>('/assistant/chat', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };

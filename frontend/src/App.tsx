@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
+  Bot,
   Compass,
   FileText,
   FlaskConical,
@@ -11,9 +12,11 @@ import {
   Layers,
   ClipboardCheck,
   Moon,
+  Sparkles,
   Sun,
   UserCheck,
   UserPlus,
+  X,
 } from 'lucide-react';
 import { api } from './api/client';
 import type {
@@ -47,25 +50,51 @@ import {
   WhatIfView,
 } from './views/TwinSimulatorAssessment';
 import { Scene3DBackground } from './components/three/Scene3DBackground';
+import { CareerAssistantDrawer } from './components/CareerAssistantDrawer';
 
-const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ReactNode }> = [
-  { id: 'landing', label: 'Overview', icon: <Home className="w-4 h-4" /> },
-  { id: 'onboarding', label: 'Onboarding', icon: <UserPlus className="w-4 h-4" /> },
-  { id: 'analysis', label: 'AI Analysis', icon: <FileText className="w-4 h-4" /> },
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
-  { id: 'recommendations', label: 'Recommendations', icon: <Compass className="w-4 h-4" /> },
-  { id: 'graph', label: 'Evidence Graph', icon: <GitBranch className="w-4 h-4" /> },
-  { id: 'gaps', label: 'Skill Gaps', icon: <Layers className="w-4 h-4" /> },
-  { id: 'roadmap', label: 'Roadmap', icon: <BookOpen className="w-4 h-4" /> },
-  { id: 'twin', label: 'Career Twin', icon: <UserCheck className="w-4 h-4" /> },
-  { id: 'whatif', label: 'What-If', icon: <FlaskConical className="w-4 h-4" /> },
-  { id: 'assessment', label: 'Assessment', icon: <ClipboardCheck className="w-4 h-4" /> },
-  { id: 'interview', label: 'Interview Prep', icon: <Award className="w-4 h-4" /> },
+const NAV_GROUPS: Array<{
+  title: string;
+  items: Array<{ id: NavTab; label: string; icon: React.ReactNode }>;
+}> = [
+  {
+    title: 'Start Here',
+    items: [
+      { id: 'landing', label: 'Overview', icon: <Home className="w-4 h-4" /> },
+      { id: 'onboarding', label: 'Onboarding', icon: <UserPlus className="w-4 h-4" /> },
+      { id: 'analysis', label: 'AI Analysis', icon: <FileText className="w-4 h-4" /> },
+    ],
+  },
+  {
+    title: 'Explore Fit',
+    items: [
+      { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-4 h-4" /> },
+      { id: 'recommendations', label: 'Recommendations', icon: <Compass className="w-4 h-4" /> },
+      { id: 'graph', label: 'Evidence Graph', icon: <GitBranch className="w-4 h-4" /> },
+    ],
+  },
+  {
+    title: 'Grow Skills',
+    items: [
+      { id: 'gaps', label: 'Skill Gaps', icon: <Layers className="w-4 h-4" /> },
+      { id: 'roadmap', label: 'Roadmap', icon: <BookOpen className="w-4 h-4" /> },
+      { id: 'whatif', label: 'What-If', icon: <FlaskConical className="w-4 h-4" /> },
+    ],
+  },
+  {
+    title: 'Prove Readiness',
+    items: [
+      { id: 'twin', label: 'Career Twin', icon: <UserCheck className="w-4 h-4" /> },
+      { id: 'assessment', label: 'Assessment', icon: <ClipboardCheck className="w-4 h-4" /> },
+      { id: 'interview', label: 'Interview Prep', icon: <Award className="w-4 h-4" /> },
+    ],
+  },
 ];
 
 export default function App() {
   const [dark, setDark] = useState(true);
   const [tab, setTab] = useState<NavTab>('landing');
+  const [assistantOpen, setAssistantOpen] = useState(false);
+  const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [students, setStudents] = useState<StudentSummary[]>([]);
   const [roles, setRoles] = useState<JobRole[]>([]);
@@ -91,6 +120,11 @@ export default function App() {
   } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const openAssistant = (prompt?: string) => {
+    if (prompt) setPendingPrompt(prompt);
+    setAssistantOpen(true);
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -191,6 +225,41 @@ export default function App() {
       setTab('analysis');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Profile analysis failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAnalyzeNaturalText = async (
+    rawText: string,
+    education: string,
+    academicYear: string
+  ) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await api.analyzeProfile({
+        raw_text: rawText,
+        profile: {
+          education,
+          academic_year: academicYear,
+          degree: education,
+          skills: [],
+          projects: [],
+          certifications: [],
+          experience: [],
+          career_interests: [],
+          learning_preferences: [],
+          raw_text: rawText,
+        },
+        persist_twin: true,
+      });
+      setAnalysis(res);
+      await loadBootstrap();
+      setActiveStudentId(res.student_id);
+      setTab('analysis');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'AI profile analysis failed');
     } finally {
       setLoading(false);
     }
@@ -327,12 +396,23 @@ export default function App() {
             CareerOS <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-400">3D</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => openAssistant()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-500/25 transition"
+            >
+              <Bot className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Ask CareerLM</span>
+              {health?.finetuned_active && (
+                <span className="w-2 h-2 rounded-full bg-emerald-400" title="Fine-tuned local LLM active" />
+              )}
+            </button>
             <select
               aria-label="Active Student"
               value={activeStudentId}
               onChange={(e) => setActiveStudentId(e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1.5 text-xs font-medium max-w-[210px]"
+              className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/85 px-2.5 py-1.5 text-xs font-medium max-w-[190px]"
             >
               {students.map((s) => (
                 <option key={s.student_id} value={s.student_id}>
@@ -352,32 +432,42 @@ export default function App() {
       </header>
 
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6 flex-1">
-        <aside className="lg:w-56 shrink-0">
+        <aside className="lg:w-60 shrink-0">
           <nav
             aria-label="Primary Workflows"
-            className="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0 rounded-2xl lg:p-2 lg:border lg:border-slate-200/70 lg:dark:border-slate-800/70 lg:bg-white/60 lg:dark:bg-slate-900/55 lg:backdrop-blur-xl"
+            className="flex lg:flex-col gap-3 overflow-x-auto pb-2 lg:pb-0 rounded-2xl lg:p-3 lg:border lg:border-slate-200/70 lg:dark:border-slate-800/70 lg:bg-white/65 lg:dark:bg-slate-900/60 lg:backdrop-blur-xl"
           >
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setTab(item.id)}
-                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-                  tab === item.id
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/70'
-                }`}
-              >
-                {item.icon}
-                {item.label}
-              </button>
+            {NAV_GROUPS.map((grp) => (
+              <div key={grp.title} className="flex lg:flex-col gap-1 shrink-0">
+                <div className="hidden lg:block px-2.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {grp.title}
+                </div>
+                {grp.items.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setTab(item.id)}
+                    className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                      tab === item.id
+                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/70'
+                    }`}
+                  >
+                    {item.icon}
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             ))}
           </nav>
         </aside>
 
         <main className="flex-1 min-w-0">
           {error && (
-            <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-600 dark:text-rose-300">
-              {error}
+            <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-600 dark:text-rose-300 flex items-center justify-between gap-2">
+              <span>{error}</span>
+              <button type="button" onClick={() => setError(null)} aria-label="Dismiss error">
+                <X className="w-3.5 h-3.5" />
+              </button>
             </div>
           )}
 
@@ -388,8 +478,10 @@ export default function App() {
               activeStudentId={activeStudentId}
               activeTwin={twinDetail?.career_twin || null}
               topCompatibility={matches[0]?.compatibility_score}
+              topRoleTitle={matches[0]?.role_title}
               onSelectStudent={setActiveStudentId}
               onNavigate={setTab}
+              onAskAssistant={openAssistant}
             />
           )}
           {tab === 'onboarding' && (
@@ -397,6 +489,7 @@ export default function App() {
               currentProfile={activeProfile}
               loading={loading}
               onAnalyzeNewProfile={handleAnalyzeNewProfile}
+              onAnalyzeNaturalText={handleAnalyzeNaturalText}
               activeStudentId={activeStudentId}
               lastUploadedMeta={lastUploadedMeta}
               onUploadResume={handleUploadResume}
@@ -410,6 +503,7 @@ export default function App() {
               onUploadResume={handleUploadResume}
               onRunParseOnly={handleParseOnly}
               onReanalyzeActive={handleReanalyzeActive}
+              onAskAssistant={openAssistant}
               loading={loading}
             />
           )}
@@ -419,6 +513,7 @@ export default function App() {
               matches={matches}
               onNavigate={setTab}
               onSelectRole={setSelectedRoleId}
+              onAskAssistant={openAssistant}
             />
           )}
           {tab === 'recommendations' && (
@@ -432,6 +527,7 @@ export default function App() {
                 setSelectedRoleId(rid);
                 setTab(nextTab);
               }}
+              onAskAssistant={openAssistant}
             />
           )}
           {tab === 'graph' && <GraphView graph={twinDetail?.evidence_graph || null} />}
@@ -441,6 +537,7 @@ export default function App() {
               roles={roles}
               selectedRoleId={selectedRoleId}
               onSelectRole={setSelectedRoleId}
+              onAskAssistant={openAssistant}
             />
           )}
           {tab === 'roadmap' && (
@@ -451,6 +548,7 @@ export default function App() {
               weeklyHours={weeklyHours}
               onSelectRole={setSelectedRoleId}
               onWeeklyHoursChange={setWeeklyHours}
+              onAskAssistant={openAssistant}
             />
           )}
           {tab === 'twin' && (
@@ -484,10 +582,41 @@ export default function App() {
               roles={roles}
               selectedRoleId={selectedRoleId}
               onSelectRole={setSelectedRoleId}
+              onAskAssistant={openAssistant}
             />
           )}
         </main>
       </div>
+
+      {!assistantOpen && (
+        <button
+          type="button"
+          onClick={() => openAssistant()}
+          aria-label="Open CareerLM AI Chat"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-2xl shadow-indigo-500/40 transition"
+        >
+          <Sparkles className="w-4 h-4" /> Chat with CareerLM
+        </button>
+      )}
+
+      <CareerAssistantDrawer
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+        studentId={activeStudentId}
+        selectedRoleId={selectedRoleId}
+        topMatch={matches[0]}
+        health={health}
+        pendingPrompt={pendingPrompt}
+        onConsumePendingPrompt={() => setPendingPrompt(null)}
+        onNavigate={(nextTab, rid) => {
+          if (rid) setSelectedRoleId(rid);
+          setTab(nextTab);
+        }}
+        onTwinUpdated={async () => {
+          await loadBootstrap();
+          await loadStudentContext(activeStudentId, selectedCategory);
+        }}
+      />
     </div>
   );
 }

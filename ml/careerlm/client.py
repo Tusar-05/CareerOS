@@ -108,6 +108,23 @@ class CareerLMClient:
         self._last_provider_used = "rule_fallback"
         return self.fallback.explain_recommendation(facts)
 
+    def chat(
+        self,
+        message: str,
+        context: dict[str, Any],
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        if self._local_provider is not None:
+            res, ok = self._local_provider.chat_reply(message, context, history)
+            self._last_provider_used = res.get("provider_used", "finetuned_local") if ok else "rule_fallback"
+            return res
+        if self._openai_provider is not None:
+            res, ok = self._openai_provider.chat_reply(message, context, history)
+            self._last_provider_used = res.get("provider_used", "openai_compatible") if ok else "rule_fallback"
+            return res
+        self._last_provider_used = "rule_fallback"
+        return self.fallback.chat_reply(message, context, history)
+
 
 _CLIENT_SINGLETON: CareerLMClient | None = None
 

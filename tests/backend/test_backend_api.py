@@ -207,3 +207,36 @@ def test_resume_file_upload_txt_docx_and_validation(client: TestClient, tmp_path
     )
     assert r3.status_code == 422
 
+
+def test_assistant_chat_and_profile_update(client: TestClient):
+    # 1. Conversational query returns grounded reply and citations
+    r = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "student_id": "S001",
+            "role_id": "backend-developer",
+            "message": "How ready am I for a Backend Developer interview?",
+        },
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["student_id"] == "S001"
+    assert body["reply"]
+    assert body["suggested_tab"] == "interview"
+    assert len(body["citations"]) >= 1
+
+    # 2. Conversational skill mention can update Career Twin when apply_profile_update=True
+    r2 = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "student_id": "S011",
+            "message": "I built a FastAPI backend with Docker and have no experience with Kubernetes.",
+            "apply_profile_update": True,
+        },
+    )
+    assert r2.status_code == 200
+    b2 = r2.json()
+    assert b2["updated_twin"] is not None
+    by_sk = {s["canonical_skill"]: s["evidence_status"] for s in b2["updated_twin"]["skills"]}
+    assert by_sk["FastAPI"] == "DEMONSTRATED"
+    assert by_sk["Kubernetes"] == "CONFIRMED_GAP"

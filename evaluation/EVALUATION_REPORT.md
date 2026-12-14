@@ -11,21 +11,27 @@
 - `data/skill_taxonomy.json`: **177** canonical skills (v1.1.0)
 - `data/training/`: **682** train examples / **158** held-out eval examples (zero overlap with `eval` or `student_profiles.csv`)
 
-## 2. CareerLM Held-Out Evaluation (`training/evaluate_careerlm.py`)
-- **Active Evaluated Provider:** `rule_fallback`
-- **Fine-Tuned Adapter Present:** `false` (QLoRA fine-tuning not executed; see `docs/MODEL_TRAINING.md`)
-- **Schema Validity Rate (`eval.jsonl`, N=158):** `1.00` (100%)
-- **Accuracy by Task:**
-  - `project_to_skill`: 40 / 40 (`1.00`)
-  - `skill_normalization`: 22 / 22 (`1.00`)
-  - `profile_extraction`: 32 / 32 (`1.00`)
-  - `ambiguity_and_gaps`: 32 / 32 (`1.00`)
-  - `grounded_explanation`: 32 / 32 (`1.00`)
+## 2. CareerLM Held-Out Evaluation (`training/evaluate_careerlm.py` & `models/careerlm-lora/training_run_metadata.json`)
+- **Fine-Tuned Adapter Present:** `true` (`models/careerlm-lora`, 4-bit QLoRA on `unsloth/Qwen2.5-3B-Instruct-bnb-4bit`, `lora_r=16`, `lora_alpha=32`, `max_steps=150`, RTX 5060 Laptop GPU)
+- **QLoRA Training Metrics (`N=682` train / `N=158` eval):**
+  - `train_loss`: `0.2624` (`epoch`: `1.7507`)
+  - `eval_loss`: `0.3716`, `eval_mean_token_accuracy`: `0.9404`
+- **Base vs. Fine-Tuned Comparison (`eval.jsonl`, `N=30` sampled, 6 per task):**
+  - **Base Model (`unsloth/Qwen2.5-3B-Instruct-bnb-4bit`, no adapter):** `json_validity_rate = 0.60`, `overall_accuracy = 0.00` (0/6 `profile_extraction` valid, 0/6 `grounded_explanation` valid)
+  - **Fine-Tuned Model (`models/careerlm-lora`):** `json_validity_rate = 1.00`, `overall_accuracy = 0.8333`:
+    - `ambiguity_and_gaps`: 6 / 6 (`1.00`)
+    - `grounded_explanation`: 6 / 6 (`1.00`)
+    - `project_to_skill`: 6 / 6 (`1.00`)
+    - `skill_normalization`: 4 / 6 (`0.6667`)
+    - `profile_extraction`: 3 / 6 (`0.50`)
+- **Deterministic `rule_fallback` Baseline (`eval.jsonl`, `N=158`):**
+  - `schema_validity_rate`: `1.00` (`158 / 158`)
+  - `project_to_skill`: 40/40 (`1.00`), `skill_normalization`: 22/22 (`1.00`), `profile_extraction`: 32/32 (`1.00`), `ambiguity_and_gaps`: 32/32 (`1.00`), `grounded_explanation`: 32/32 (`1.00`)
 
 ## 3. Automated Test Results
-- **Python Test Suites (`pytest`):** **17 passed** across `tests/ml`, `tests/backend`, `tests/dataset`, `tests/contract`, `tests/integration`, and `tests/e2e`
-- **Frontend Build (`npm run build`):** `tsc -b && vite build` exited `0` (221.20 kB JS bundle)
-- **Frontend Tests (`npm test` / Vitest):** **1 passed** (`tests/frontend/App.test.tsx`)
+- **Python Test Suites (`pytest`):** **19 passed** across `tests/ml`, `tests/backend`, `tests/dataset`, `tests/contract`, `tests/integration`, and `tests/e2e`
+- **Frontend Build (`npm run build`):** `tsc -b && vite build` exited `0`
+- **Frontend Tests (`npm run test:run` / Vitest):** **3 passed** across 2 test files (`tests/frontend/App.test.tsx`, `frontend/src/components/StatusBadge.test.tsx`)
 
 ## 4. Full 20-Student Profile Sweep (`evaluation/student_sweep_results.json`)
 All 20 profiles (`S001–S020`) ran end-to-end through Career Twin creation, deterministic matching, gap analysis, CSV-only roadmap generation, and interview readiness scoring with 0 errors. Examples:
@@ -36,6 +42,6 @@ All 20 profiles (`S001–S020`) ran end-to-end through Career Twin creation, det
 - `S020` -> `nlp-engineer` (`70.95%` compat, `61.95%` coverage)
 
 ## 5. Known Limitations & Risks
-1. **No fine-tuned QLoRA weights:** CareerLM currently runs on the deterministic `rule_fallback` engine (with `openai_compatible` and `finetuned_local` ready for activation). Unseen colloquial phrasing outside taxonomy aliases and regex negation templates may require an active LLM provider.
+1. **3-bit/4-bit QLoRA latency & partial alias edge cases:** While QLoRA raised held-out `overall_accuracy` from `0.00` to `0.8333` (`1.00` JSON validity), `profile_extraction` (`3/6`) and `skill_normalization` (`4/6`) still miss occasional rare taxonomy casing/aliases, which the post-parse canonical matcher and `rule_fallback` safeguard mitigate at runtime.
 2. **Static assessment bank:** 15 canonical skills have curated MC/short-answer items; other taxonomy skills use a structured practical-scenario rubric.
-3. **Frontend Vitest scope:** Vitest verifies rendering, theme toggle, and key tab navigation with mocked `fetch`; live HTTP integration is verified via `scripts/qa/run_e2e_live.py` against Uvicorn.
+3. **Frontend Vitest scope:** Vitest verifies 3D WebGL fallback, resume upload UI, theme toggle, and tab navigation with mocked `fetch`; live HTTP integration is verified directly against Uvicorn.

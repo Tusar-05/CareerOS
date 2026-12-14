@@ -395,3 +395,29 @@ class ResumeUploadResponse(BaseModel):
     ambiguities: list[str] = Field(default_factory=list)
     provider_used: str
 
+
+class AssistantChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=2000)
+
+
+class AssistantChatRequest(BaseModel):
+    student_id: str
+    message: str = Field(..., min_length=1, max_length=2000)
+    role_id: str | None = None
+    history: list[AssistantChatMessage] = Field(default_factory=list)
+    apply_profile_update: bool = False
+
+
+class AssistantChatResponse(BaseModel):
+    student_id: str
+    reply: str
+    provider_used: str
+    model_name: str
+    suggested_tab: str | None = None
+    suggested_role_id: str | None = None
+    suggested_followups: list[str] = Field(default_factory=list)
+    detected_skills: list[ExtractedSkill] = Field(default_factory=list)
+    updated_twin: CareerTwin | None = None
+    citations: list[str] = Field(default_factory=list)
+

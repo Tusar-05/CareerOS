@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   AlertCircle,
   BookOpen,
+  Bot,
   Compass,
   ExternalLink,
   GitBranch,
@@ -26,6 +27,7 @@ interface DashboardProps {
   matches: RoleMatchResult[];
   onNavigate: (tab: NavTab) => void;
   onSelectRole: (roleId: string) => void;
+  onAskAssistant?: (prompt?: string) => void;
 }
 
 export const DashboardView: React.FC<DashboardProps> = ({
@@ -33,6 +35,7 @@ export const DashboardView: React.FC<DashboardProps> = ({
   matches,
   onNavigate,
   onSelectRole,
+  onAskAssistant,
 }) => {
   if (!twin) return null;
   const top = matches[0];
@@ -51,17 +54,33 @@ export const DashboardView: React.FC<DashboardProps> = ({
             {twin.student_id} · {twin.education || 'Education unspecified'} ({twin.academic_year || 'Year N/A'})
           </p>
         </div>
-        {top && (
-          <button
-            onClick={() => {
-              onSelectRole(top.role_id);
-              onNavigate('roadmap');
-            }}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20"
-          >
-            Build Roadmap for {top.role_title}
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {onAskAssistant && (
+            <button
+              onClick={() =>
+                onAskAssistant(
+                  top
+                    ? `Summarize my strengths and what I should focus on next for ${top.role_title}.`
+                    : 'Summarize my profile strengths and recommended next steps.'
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-400/50 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold"
+            >
+              <Bot className="w-3.5 h-3.5 text-indigo-500" /> Ask CareerLM
+            </button>
+          )}
+          {top && (
+            <button
+              onClick={() => {
+                onSelectRole(top.role_id);
+                onNavigate('roadmap');
+              }}
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20"
+            >
+              Build Roadmap for {top.role_title}
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -174,6 +193,7 @@ interface RecommendationsProps {
   selectedCategory: string;
   onCategoryChange: (cat: string) => void;
   onInspectRole: (roleId: string, tab: NavTab) => void;
+  onAskAssistant?: (prompt?: string) => void;
 }
 
 export const RecommendationsView: React.FC<RecommendationsProps> = ({
@@ -183,6 +203,7 @@ export const RecommendationsView: React.FC<RecommendationsProps> = ({
   selectedCategory,
   onCategoryChange,
   onInspectRole,
+  onAskAssistant,
 }) => {
   const [expandedRole, setExpandedRole] = useState<string | null>(matches[0]?.role_id || null);
 
@@ -288,6 +309,18 @@ export const RecommendationsView: React.FC<RecommendationsProps> = ({
                 >
                   Interview Readiness
                 </button>
+                {onAskAssistant && (
+                  <button
+                    onClick={() =>
+                      onAskAssistant(
+                        `Why am I a ${m.compatibility_score.toFixed(1)}% match for ${m.role_title} and how can I improve?`
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:underline"
+                  >
+                    <Bot className="w-3.5 h-3.5" /> Ask CareerLM
+                  </button>
+                )}
               </div>
 
               {isOpen && (
@@ -357,9 +390,10 @@ interface GapsProps {
   roles: Array<{ role_id: string; role_title: string }>;
   selectedRoleId: string;
   onSelectRole: (id: string) => void;
+  onAskAssistant?: (prompt?: string) => void;
 }
 
-export const GapsView: React.FC<GapsProps> = ({ gaps, roles, selectedRoleId, onSelectRole }) => {
+export const GapsView: React.FC<GapsProps> = ({ gaps, roles, selectedRoleId, onSelectRole, onAskAssistant }) => {
   const verified = gaps?.requirements.filter((r) => r.verification_status === 'verified') || [];
   const unverified = gaps?.requirements.filter((r) => r.verification_status === 'unverified') || [];
   const unknown = gaps?.requirements.filter((r) => r.verification_status === 'unknown') || [];
@@ -376,17 +410,27 @@ export const GapsView: React.FC<GapsProps> = ({ gaps, roles, selectedRoleId, onS
             Explicitly separates verified skills, unverified claims, UNKNOWN skills, and CONFIRMED_GAPs.
           </p>
         </div>
-        <select
-          value={selectedRoleId}
-          onChange={(e) => onSelectRole(e.target.value)}
-          className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium"
-        >
-          {roles.map((r) => (
-            <option key={r.role_id} value={r.role_id}>
-              {r.role_title}
-            </option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          {onAskAssistant && gaps && (
+            <button
+              onClick={() => onAskAssistant(`Explain my skill gaps vs unknown areas for ${gaps.role_title}.`)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-400/50 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold"
+            >
+              <Bot className="w-3.5 h-3.5 text-indigo-500" /> Ask CareerLM
+            </button>
+          )}
+          <select
+            value={selectedRoleId}
+            onChange={(e) => onSelectRole(e.target.value)}
+            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium"
+          >
+            {roles.map((r) => (
+              <option key={r.role_id} value={r.role_id}>
+                {r.role_title}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {gaps && (
@@ -448,6 +492,7 @@ interface RoadmapProps {
   weeklyHours: number;
   onSelectRole: (id: string) => void;
   onWeeklyHoursChange: (hrs: number) => void;
+  onAskAssistant?: (prompt?: string) => void;
 }
 
 export const RoadmapView: React.FC<RoadmapProps> = ({
@@ -457,6 +502,7 @@ export const RoadmapView: React.FC<RoadmapProps> = ({
   weeklyHours,
   onSelectRole,
   onWeeklyHoursChange,
+  onAskAssistant,
 }) => {
   return (
     <div className="space-y-6">
@@ -470,6 +516,14 @@ export const RoadmapView: React.FC<RoadmapProps> = ({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          {onAskAssistant && roadmap && (
+            <button
+              onClick={() => onAskAssistant(`What should I learn first in my ${roadmap.role_title} roadmap and why?`)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-400/50 bg-indigo-500/10 hover:bg-indigo-500/20 text-xs font-semibold"
+            >
+              <Bot className="w-3.5 h-3.5 text-indigo-500" /> Ask CareerLM
+            </button>
+          )}
           <label className="text-xs flex items-center gap-2">
             <span>{weeklyHours} hrs/wk</span>
             <input

@@ -32,5 +32,83 @@
       }
     }
   },
-  "finetuned_adapter_present": false
+  "finetuned_adapter_present": true,
+  "base_model_eval": {
+    "model_id": "unsloth/Qwen2.5-3B-Instruct-bnb-4bit",
+    "adapter_path": null,
+    "total_sampled": 30,
+    "json_validity_rate": 0.6,
+    "overall_accuracy": 0.0,
+    "by_task": {
+      "ambiguity_and_gaps": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "grounded_explanation": {
+        "total": 6,
+        "json_valid": 0,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "profile_extraction": {
+        "total": 6,
+        "json_valid": 0,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "project_to_skill": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "skill_normalization": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "finetuned_model_eval": {
+    "model_id": "unsloth/Qwen2.5-3B-Instruct-bnb-4bit",
+    "adapter_path": "/home/tusar/Projects/tcs/models/careerlm-lora",
+    "total_sampled": 30,
+    "json_validity_rate": 1.0,
+    "overall_accuracy": 0.8333,
+    "by_task": {
+      "ambiguity_and_gaps": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "grounded_explanation": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "profile_extraction": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 3,
+        "accuracy": 0.5
+      },
+      "project_to_skill": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "skill_normalization": {
+        "total": 6,
+        "json_valid": 6,
+        "correct": 4,
+        "accuracy": 0.6667
+      }
+    }
+  }
 }

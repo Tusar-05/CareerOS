@@ -28,7 +28,7 @@ _STATUS_RANK: dict[SkillStatus, int] = {
 }
 
 _NEGATION_CLAUSE_RE = re.compile(
-    r"(?:^|[.;,\n])\s*([^.,;\n]*?\b(?:no\s+experience\s+(?:with|in)|never\s+(?:used|worked\s+with|learned)|"
+    r"(\b(?:have\s+no\s+experience\s+(?:with|in)|no\s+experience\s+(?:with|in)|never\s+(?:used|worked\s+with|learned)|"
     r"don'?t\s+know|do\s+not\s+know|not\s+familiar\s+with|no\s+knowledge\s+of|lack(?:ing)?\s+(?:experience\s+in|knowledge\s+of)?|"
     r"haven'?t\s+(?:used|learned)|weak\s+(?:in|at)|unfamiliar\s+with)\b[^.,;\n]*)",
     re.IGNORECASE,
@@ -77,7 +77,15 @@ def _extract_negated_skills(text: str, taxonomy: SkillTaxonomy) -> tuple[dict[st
     cleaned = text
     for match in _NEGATION_CLAUSE_RE.finditer(text):
         clause = match.group(1).strip()
-        for cname, _span in taxonomy.find_mentions_in_text(clause):
+        found = taxonomy.find_mentions_in_text(clause)
+        if not found:
+            # Handle trailing negation like "Docker — never used"
+            prefix_start = max(0, match.start() - 40)
+            prefix = text[prefix_start : match.end()].split("\n")[-1].strip()
+            found = taxonomy.find_mentions_in_text(prefix)
+            if found:
+                clause = prefix
+        for cname, _span in found:
             negated[cname] = clause
         cleaned = cleaned.replace(clause, " ")
     return negated, cleaned
@@ -401,3 +409,96 @@ class RuleFallbackEngine:
             limitations=limitations,
             provider_used="rule_fallback",
         )
+
+    def chat_reply(
+        self,
+        message: str,
+        context: dict[str, Any],
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
+        """Deterministic grounded conversational advisor reply used as fallback or in rule_fallback mode."""
+        _ = history
+        q = (message or "").lower()
+        student_id = context.get("student_id", "Student")
+        verified = context.get("verified_skills", [])
+        unverified = context.get("unverified_skills", [])
+        gaps = context.get("confirmed_gaps", [])
+        top_role = context.get("focused_role") or {}
+        role_title = top_role.get("role_title", "your target role")
+        compat = top_role.get("compatibility_score", 0.0)
+        cov = top_role.get("evidence_coverage", 0.0)
+        matched = top_role.get("matched_required", [])
+        unknowns = top_role.get("unknown_skills", [])
+        role_gaps = top_role.get("confirmed_gaps", [])
+        roadmap = context.get("roadmap_summary") or {}
+        readiness = context.get("readiness_summary") or {}
+
+        suggested_tab: str | None = None
+        followups = [
+            f"What should I learn first for {role_title}?",
+            "Which skills do I still need to verify?",
+            f"How ready am I for a {role_title} interview?",
+        ]
+
+        if any(k in q for k in ("interview", "ready", "prepare", "hiring")):
+            r_score = readiness.get("readiness_score", 0.0)
+            r_tier = readiness.get("readiness_tier", "Developing")
+            topics = readiness.get("likely_interview_topics", [])[:3]
+            actions = readiness.get("preparation_actions", [])[:2]
+            reply = (
+                f"For {role_title}, your current Interview Readiness is {r_score:.1f}/100 ({r_tier}). "
+                + (f"Your verified strengths ({', '.join(matched[:4])}) give you a solid base. " if matched else "")
+                + (f"Expect interview questions on {', '.join(topics)}. " if topics else "")
+                + (f"Recommended next step: {actions[0]}" if actions else "Complete a skill assessment to raise verified readiness.")
+            )
+            suggested_tab = "interview"
+        elif any(k in q for k in ("learn", "roadmap", "study", "plan", "first", "next", "resource", "course")):
+            steps = roadmap.get("steps", [])
+            hrs = roadmap.get("total_estimated_hours", 0)
+            wks = roadmap.get("estimated_weeks", 0)
+            if steps:
+                first_three = "; ".join(f"{s['skill']} ({s.get('resource_title', 'CSV resource')})" for s in steps[:3])
+                reply = (
+                    f"Your personalized {role_title} roadmap covers {len(steps)} step(s) (~{hrs} hrs, ~{wks} week(s)). "
+                    f"Start with: {first_three}. Each resource comes directly from the curated learning catalog."
+                )
+            else:
+                reply = (
+                    f"No additional roadmap steps are needed right now for {role_title} based on your confirmed gaps and unverified skills."
+                )
+            suggested_tab = "roadmap"
+        elif any(k in q for k in ("gap", "missing", "unknown", "unverified", "verify", "weak")):
+            parts = []
+            if gaps or role_gaps:
+                parts.append(f"Confirmed gaps (explicitly lacking): {', '.join(role_gaps or gaps)}.")
+            if unverified:
+                parts.append(f"Self-reported/unverified skills needing proof or assessment: {', '.join(unverified)}.")
+            if unknowns:
+                parts.append(
+                    f"Unknown areas not yet mentioned (never penalized as gaps): {', '.join(unknowns[:6])}."
+                )
+            reply = " ".join(parts) if parts else f"You have {len(verified)} verified skills and no confirmed gaps for {role_title}."
+            suggested_tab = "gaps" if (gaps or role_gaps or unknowns) else "assessment"
+        elif any(k in q for k in ("what if", "what-if", "simulate", "if i learn", "suppose")):
+            reply = (
+                f"You can test learning new skills safely in the What-If Simulator without altering {student_id}'s Career Twin. "
+                f"Adding high-weight skills for {role_title} (such as {', '.join((role_gaps or unknowns)[:3]) or 'Docker or Cloud skills'}) "
+                "shows the exact projected compatibility lift before you commit to a study plan."
+            )
+            suggested_tab = "whatif"
+        else:
+            reply = (
+                f"Hi! Looking at {student_id}'s Career Twin, your strongest match right now is {role_title} at "
+                f"{compat:.1f}% compatibility ({cov:.1f}% known requirement coverage). "
+                + (f"Verified strengths: {', '.join(verified[:5])}. " if verified else "No verified project skills yet — upload a resume or add a project to boost evidence. ")
+                + (f"Priority gaps: {', '.join(role_gaps[:3])}." if role_gaps else "You can verify self-reported skills via a quick Assessment or explore your 3D Evidence Graph.")
+            )
+            suggested_tab = "recommendations"
+
+        return {
+            "reply": reply,
+            "suggested_tab": suggested_tab,
+            "suggested_followups": followups,
+            "provider_used": "rule_fallback",
+        }
+
